@@ -1,1218 +1,1044 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mevitra Pride Roleplay — Command List</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --orange:       #FF6B00;
-      --orange-light: #FF8C38;
-      --orange-dark:  #CC5500;
-      --orange-glow:  rgba(255, 107, 0, 0.25);
-      --orange-faint: rgba(255, 107, 0, 0.08);
-      --bg:           #0D0D0D;
-      --bg2:          #141414;
-      --bg3:          #1C1C1C;
-      --bg4:          #242424;
-      --border:       rgba(255, 107, 0, 0.18);
-      --border-dim:   rgba(255,255,255,0.06);
-      --text:         #F0F0F0;
-      --text-muted:   #888;
-      --text-dim:     #555;
-      --radius:       12px;
-      --radius-sm:    8px;
-    }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mevitra Pride Roleplay — Command List</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --o:#FF6B00;--ol:#FF8C38;--od:#CC5500;
+  --og:rgba(255,107,0,.22);--of:rgba(255,107,0,.07);
+  --bg:#0A0A0A;--bg2:#111;--bg3:#181818;--bg4:#202020;--bg5:#282828;
+  --bd:rgba(255,107,0,.16);--bdd:rgba(255,255,255,.055);
+  --tx:#EFEFEF;--tm:#7A7A7A;--td:#3D3D3D;
+  --r:14px;--rs:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* ── PARTICLES ── */
+#pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pt{position:absolute;border-radius:50%;background:var(--o);opacity:0;animation:ptUp linear infinite}
+@keyframes ptUp{0%{transform:translateY(110vh) scale(0);opacity:0}10%{opacity:.12}90%{opacity:.05}100%{transform:translateY(-15vh) scale(1);opacity:0}}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
 
-    /* ─── PARTICLES ─── */
-    #particles {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
-    .particle {
-      position: absolute;
-      border-radius: 50%;
-      background: var(--orange);
-      opacity: 0;
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-      10%  { opacity: 0.15; }
-      90%  { opacity: 0.08; }
-      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
-    }
+/* ── HERO ── */
+.hero{position:relative;z-index:1;text-align:center;padding:90px 24px 64px;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(255,107,0,.09) 0%,transparent 65%);pointer-events:none}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:var(--of);border:1px solid var(--bd);border-radius:999px;padding:6px 20px;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--ol);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fsd .6s ease .15s forwards}
+.hbadge::before{content:'●';color:var(--o);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(38px,7.5vw,80px);font-weight:900;line-height:1.04;letter-spacing:-2.5px;opacity:0;animation:fsd .7s ease .3s forwards}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--o) 0%,#FFB347 55%,#FF6B00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hsub{margin-top:14px;color:var(--tm);font-size:15px;opacity:0;animation:fsd .7s ease .45s forwards}
+.hstats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:44px;opacity:0;animation:fsd .7s ease .6s forwards}
+.hstat .n{font-size:32px;font-weight:900;color:var(--ol);line-height:1}
+.hstat .l{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
 
-    /* ─── HERO ─── */
-    .hero {
-      position: relative; z-index: 1;
-      text-align: center;
-      padding: 80px 24px 60px;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -120px; left: 50%; transform: translateX(-50%);
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(255,107,0,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--orange-faint);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 18px;
-      font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
-      color: var(--orange-light);
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeSlideDown 0.6s ease 0.2s forwards;
-    }
-    .hero-badge::before { content: '●'; color: var(--orange); animation: pulse 2s ease infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+/* ── SEARCH ── */
+.srch-wrap{position:relative;z-index:2;max-width:580px;margin:0 auto 52px;padding:0 24px;opacity:0;animation:fsd .7s ease .75s forwards}
+.srch-wrap input{width:100%;background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:15px 24px 15px 54px;color:var(--tx);font-size:15px;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s,background .3s}
+.srch-wrap input::placeholder{color:var(--td)}
+.srch-wrap input:focus{border-color:var(--o);box-shadow:0 0 0 3px var(--og);background:var(--bg2)}
+.srch-ic{position:absolute;left:40px;top:50%;transform:translateY(-50%);color:var(--td);font-size:17px;pointer-events:none;transition:color .3s}
+.srch-wrap input:focus~.srch-ic{color:var(--ol)}
 
-    .hero h1 {
-      font-size: clamp(36px, 7vw, 72px);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      opacity: 0;
-      animation: fadeSlideDown 0.7s ease 0.35s forwards;
-    }
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--orange) 0%, #FFB347 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      margin-top: 16px;
-      color: var(--text-muted);
-      font-size: 16px; font-weight: 400;
-      opacity: 0;
-      animation: fadeSlideDown 0.7s ease 0.5s forwards;
-    }
+/* ── LAYOUT ── */
+.wrap{max-width:1260px;margin:0 auto;padding:0 24px 100px;position:relative;z-index:1}
+.sec-lbl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--td);margin:56px 0 20px;display:flex;align-items:center;gap:14px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--bdd),transparent)}
 
-    /* stats bar */
-    .hero-stats {
-      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
-      margin-top: 40px;
-      opacity: 0;
-      animation: fadeSlideDown 0.7s ease 0.65s forwards;
-    }
-    .stat { text-align: center; }
-    .stat-num { font-size: 28px; font-weight: 800; color: var(--orange-light); }
-    .stat-lbl { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 
-    /* ─── SEARCH BAR ─── */
-    .search-wrap {
-      position: relative; z-index: 1;
-      max-width: 560px; margin: 0 auto 48px;
-      padding: 0 24px;
-      opacity: 0;
-      animation: fadeSlideDown 0.7s ease 0.75s forwards;
-    }
-    .search-wrap input {
-      width: 100%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 14px 24px 14px 52px;
-      color: var(--text);
-      font-size: 15px; font-family: inherit;
-      outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .search-wrap input::placeholder { color: var(--text-dim); }
-    .search-wrap input:focus {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 3px var(--orange-glow);
-    }
-    .search-icon {
-      position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
-      color: var(--text-dim); font-size: 18px; pointer-events: none;
-    }
+/* ── CARD ── */
+.card{background:var(--bg2);border:1px solid var(--bdd);border-radius:var(--r);overflow:hidden;
+  opacity:0;transform:translateY(32px);
+  transition:border-color .35s,box-shadow .35s,transform .35s}
+/* scroll-in from bottom */
+.card.in-down{animation:cardInDown .5s cubic-bezier(.22,1,.36,1) forwards}
+/* scroll-in from top */
+.card.in-up{animation:cardInUp .5s cubic-bezier(.22,1,.36,1) forwards}
+/* scroll-out going down */
+.card.out-up{animation:cardOutUp .4s ease forwards}
+/* scroll-out going top */
+.card.out-down{animation:cardOutDown .4s ease forwards}
 
-    /* ─── MAIN LAYOUT ─── */
-    .container {
-      max-width: 1240px; margin: 0 auto;
-      padding: 0 24px 80px;
-      position: relative; z-index: 1;
-    }
+@keyframes cardInDown{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardInUp{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardOutUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}
+@keyframes cardOutDown{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(28px)}}
 
-    /* ─── SECTION TITLE ─── */
-    .section-title {
-      font-size: 11px; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--text-dim);
-      margin-bottom: 16px; margin-top: 48px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .section-title::after {
-      content: ''; flex: 1; height: 1px;
-      background: linear-gradient(to right, var(--border-dim), transparent);
-    }
+.card:hover{border-color:var(--bd);box-shadow:0 16px 48px rgba(0,0,0,.5),0 0 0 1px var(--bd),inset 0 1px 0 rgba(255,255,255,.04)}
 
-    /* ─── CATEGORY GRID ─── */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-    }
+/* ── CARD HEADER ── */
+.ch{padding:16px 18px 15px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--bdd);background:var(--bg3);cursor:pointer;user-select:none;transition:background .25s}
+.ch:hover{background:var(--bg4)}
+.cico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--of);border:1px solid var(--bd);flex-shrink:0}
+.cname{font-size:13px;font-weight:700;flex:1;letter-spacing:-.2px}
+.ccnt{font-size:10px;font-weight:700;background:var(--of);color:var(--ol);border:1px solid var(--bd);border-radius:999px;padding:2px 10px;letter-spacing:.5px}
+.ctog{color:var(--td);font-size:11px;transition:transform .35s cubic-bezier(.34,1.56,.64,1);margin-left:6px}
+.card.open .ctog{transform:rotate(180deg)}
 
-    /* ─── CATEGORY CARD ─── */
-    .cat-card {
-      background: var(--bg2);
-      border: 1px solid var(--border-dim);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    .cat-card.visible {
-      animation: cardIn 0.5s ease forwards;
-    }
-    @keyframes cardIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .cat-card:hover {
-      border-color: var(--border);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
-    }
+/* ── CMD LIST (hidden by default) ── */
+.clist{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1),padding .35s}
+.card.open .clist{max-height:2000px;padding:10px 14px 14px}
 
-    .cat-header {
-      padding: 16px 20px 14px;
-      display: flex; align-items: center; gap: 12px;
-      border-bottom: 1px solid var(--border-dim);
-      background: var(--bg3);
-      cursor: pointer;
-      user-select: none;
-    }
-    .cat-icon {
-      width: 36px; height: 36px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      background: var(--orange-faint);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .cat-name { font-size: 14px; font-weight: 700; flex: 1; }
-    .cat-count {
-      font-size: 11px; font-weight: 600;
-      background: var(--orange-faint); color: var(--orange-light);
-      border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px 10px;
-    }
-    .cat-toggle {
-      color: var(--text-dim); font-size: 12px;
-      transition: transform 0.3s;
-    }
-    .cat-card.collapsed .cat-toggle { transform: rotate(-90deg); }
+/* ── CMD ITEM ── */
+.ci{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:var(--rs);cursor:default;position:relative;transition:background .2s}
+.ci:hover{background:var(--bg4)}
+.ci.nm{display:none}
+.ctag{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--ol);background:var(--of);border:1px solid var(--bd);border-radius:5px;padding:3px 9px;white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.ci:hover .ctag{background:rgba(255,107,0,.18);border-color:rgba(255,107,0,.4);box-shadow:0 0 8px rgba(255,107,0,.15)}
+.cdesc{font-size:11.5px;color:var(--tm);line-height:1.4;pointer-events:none}
 
-    .cmd-list {
-      padding: 12px 20px 16px;
-      display: flex; flex-direction: column; gap: 4px;
-      max-height: 999px;
-      overflow: hidden;
-      transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), padding 0.3s;
-    }
-    .cat-card.collapsed .cmd-list { max-height: 0; padding-top: 0; padding-bottom: 0; }
+/* ══════════════════════════════════════
+   FANCY PREVIEW TOOLTIP
+══════════════════════════════════════ */
+#preview{
+  position:fixed;z-index:9999;pointer-events:none;
+  opacity:0;transform:scale(.88) translateY(8px);
+  transition:opacity .22s cubic-bezier(.22,1,.36,1),transform .22s cubic-bezier(.22,1,.36,1);
+  will-change:transform,opacity;
+}
+#preview.show{opacity:1;transform:scale(1) translateY(0)}
 
-    .cmd-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      transition: background 0.2s;
-    }
-    .cmd-item:hover { background: var(--bg4); }
-    .cmd-item.hidden { display: none; }
+.pv-box{
+  position:relative;
+  background:linear-gradient(145deg,rgba(20,20,20,.97),rgba(14,14,14,.97));
+  border:1px solid transparent;
+  border-radius:16px;
+  padding:18px 22px 16px;
+  min-width:260px;max-width:340px;
+  backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.7),
+    0 0 0 1px rgba(255,107,0,.28),
+    0 0 40px rgba(255,107,0,.08),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+/* animated gradient border */
+.pv-box::before{
+  content:'';
+  position:absolute;inset:-1px;
+  border-radius:17px;
+  background:linear-gradient(135deg,rgba(255,107,0,.55),rgba(255,180,0,.2) 40%,rgba(255,107,0,.1) 60%,rgba(255,107,0,.5));
+  z-index:-1;
+  animation:borderSpin 3s linear infinite;
+  background-size:300% 300%;
+}
+@keyframes borderSpin{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+/* glow blob */
+.pv-box::after{
+  content:'';
+  position:absolute;top:-40px;right:-40px;
+  width:140px;height:140px;
+  background:radial-gradient(circle,rgba(255,107,0,.18) 0%,transparent 70%);
+  pointer-events:none;animation:blobPulse 2.5s ease infinite;
+}
+@keyframes blobPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.7}}
 
-    .cmd-name {
-      font-family: 'Courier New', monospace;
-      font-size: 13px; font-weight: 700;
-      color: var(--orange-light);
-      background: var(--orange-faint);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 2px 9px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .cmd-desc {
-      font-size: 12px; color: var(--text-muted);
-      line-height: 1.4;
-    }
+.pv-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.pv-ico{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,107,0,.25),rgba(255,107,0,.08));
+  border:1px solid rgba(255,107,0,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(255,107,0,.15),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.pv-cmd-wrap{}
+.pv-cmd{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;font-weight:700;
+  color:#fff;
+  text-shadow:0 0 20px rgba(255,107,0,.6);
+  letter-spacing:-.3px;
+  line-height:1;margin-bottom:5px;
+}
+.pv-cat{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ol);opacity:.75}
 
-    /* ─── ADMIN GATE ─── */
-    .admin-gate {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 48px 32px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      animation: cardIn 0.5s ease 0.2s forwards;
-    }
-    .admin-gate::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at center top, rgba(255,107,0,0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .gate-icon { font-size: 48px; margin-bottom: 16px; display: block; }
-    .gate-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-    .gate-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; max-width: 400px; margin-left: auto; margin-right: auto; }
+.pv-divider{height:1px;background:linear-gradient(to right,rgba(255,107,0,.3),rgba(255,107,0,.05));margin-bottom:12px}
 
-    .gate-input-wrap {
-      display: flex; gap: 10px; max-width: 420px; margin: 0 auto;
-    }
-    .gate-input {
-      flex: 1;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 16px;
-      color: var(--text);
-      font-size: 14px; font-family: 'Courier New', monospace;
-      outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .gate-input::placeholder { color: var(--text-dim); font-family: 'Inter', sans-serif; }
-    .gate-input:focus {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 3px var(--orange-glow);
-    }
-    .gate-btn {
-      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
-      border: none; border-radius: var(--radius-sm);
-      padding: 12px 24px;
-      color: #fff; font-size: 14px; font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s;
-      white-space: nowrap;
-    }
-    .gate-btn:hover { opacity: 0.88; transform: scale(1.02); }
-    .gate-btn:active { transform: scale(0.98); }
-    .gate-error {
-      margin-top: 12px; font-size: 13px;
-      color: #ff4444; display: none;
-    }
-    .gate-hint {
-      margin-top: 20px; font-size: 12px; color: var(--text-dim);
-    }
-    .gate-hint code {
-      background: var(--bg4); padding: 2px 6px; border-radius: 4px;
-      font-family: 'Courier New', monospace; color: var(--text-muted);
-    }
+.pv-desc{font-size:12.5px;color:#aaa;line-height:1.65;margin-bottom:12px}
 
-    /* admin unlocked section */
-    #admin-content { display: none; }
-    #admin-content.unlocked { display: block; }
+.pv-footer{display:flex;align-items:center;gap:6px}
+.pv-badge{
+  font-size:9.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;
+}
+.pv-badge.player{background:rgba(56,189,120,.12);color:#38bd78;border:1px solid rgba(56,189,120,.25)}
+.pv-badge.admin{background:rgba(255,107,0,.12);color:var(--ol);border:1px solid var(--bd)}
+.pv-badge.faction{background:rgba(99,179,237,.12);color:#63b3ed;border:1px solid rgba(99,179,237,.25)}
+.pv-badge.mgmt{background:rgba(220,100,255,.12);color:#dc64ff;border:1px solid rgba(220,100,255,.25)}
 
-    .unlocked-banner {
-      display: flex; align-items: center; gap: 14px;
-      background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,107,0,0.05));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeSlideDown 0.5s ease forwards;
-    }
-    .unlocked-banner .icon { font-size: 24px; }
-    .unlocked-banner .msg { font-size: 14px; color: var(--orange-light); font-weight: 600; }
-    .unlocked-banner .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+/* sparkle particles inside preview */
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--o);pointer-events:none;animation:sparkAnim 1.2s ease forwards}
+@keyframes sparkAnim{0%{opacity:.8;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
 
-    /* ─── BOOMBOX NOTE ─── */
-    .info-box {
-      background: var(--orange-faint);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 24px;
-      display: flex; gap: 14px; align-items: flex-start;
-    }
-    .info-box .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
-    .info-box .body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-    .info-box .body b { color: var(--text); font-weight: 600; }
-    .info-box .body code {
-      background: var(--bg4); padding: 1px 6px;
-      border-radius: 4px; font-family: 'Courier New', monospace;
-      color: var(--orange-light); font-size: 12px;
-    }
+/* ── ADMIN GATE ── */
+.agate{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:52px 32px;text-align:center;position:relative;overflow:hidden}
+.agate::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(255,107,0,.07) 0%,transparent 60%);pointer-events:none}
+.gi{font-size:52px;display:block;margin-bottom:18px;filter:drop-shadow(0 0 20px rgba(255,107,0,.3))}
+.gt{font-size:24px;font-weight:800;margin-bottom:8px}
+.gs{color:var(--tm);font-size:14px;margin-bottom:32px;max-width:380px;margin-left:auto;margin-right:auto}
+.ginput-row{display:flex;gap:10px;max-width:440px;margin:0 auto}
+.ginput{flex:1;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rs);padding:13px 16px;color:var(--tx);font-size:14px;font-family:'JetBrains Mono',monospace;outline:none;transition:border-color .3s,box-shadow .3s}
+.ginput::placeholder{color:var(--td);font-family:'Inter',sans-serif}
+.ginput:focus{border-color:var(--o);box-shadow:0 0 0 3px var(--og)}
+.gbtn{background:linear-gradient(135deg,var(--o),var(--od));border:none;border-radius:var(--rs);padding:13px 26px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:opacity .2s,transform .15s;letter-spacing:.3px;white-space:nowrap}
+.gbtn:hover{opacity:.88;transform:scale(1.02)}
+.gbtn:active{transform:scale(.97)}
+.gerr{margin-top:12px;font-size:13px;color:#ff4d4d;display:none;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ghint{margin-top:22px;font-size:11.5px;color:var(--td)}
+.ghint code{background:var(--bg4);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;color:var(--tm)}
 
-    /* ─── FOOTER ─── */
-    footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1px solid var(--border-dim);
-      position: relative; z-index: 1;
-    }
-    footer p { font-size: 13px; color: var(--text-dim); }
-    footer span { color: var(--orange); }
+/* ── UNLOCKED BANNER ── */
+.ubanner{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,107,0,.04));border:1px solid var(--bd);border-radius:var(--r);padding:16px 20px;margin-bottom:20px;animation:fsd .45s ease forwards}
+.uico{font-size:22px}
+.umsg{font-size:13px;color:var(--ol);font-weight:700}
+.usub{font-size:11px;color:var(--tm);margin-top:3px}
 
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+/* ── BOOMBOX HINT ── */
+.hint-box{background:var(--of);border:1px solid var(--bd);border-radius:var(--r);padding:15px 18px;margin-bottom:28px;display:flex;gap:12px;align-items:flex-start}
+.hint-box .hi{font-size:18px;flex-shrink:0;margin-top:1px}
+.hint-box .hb{font-size:12.5px;color:var(--tm);line-height:1.65}
+.hint-box .hb b{color:var(--tx);font-weight:600}
+.hint-box .hb code{background:var(--bg4);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;color:var(--ol);font-size:11px}
 
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 600px) {
-      .cat-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 36px; letter-spacing: -1px; }
-      .gate-input-wrap { flex-direction: column; }
-      .hero-stats { gap: 24px; }
-    }
+/* ── FOOTER ── */
+footer{text-align:center;padding:36px 24px;border-top:1px solid var(--bdd);position:relative;z-index:1}
+footer p{font-size:12px;color:var(--td)}
+footer span{color:var(--o)}
 
-    /* search highlight */
-    .cmd-item.no-match { display: none; }
-    .cat-card.all-hidden { opacity: 0.35; pointer-events: none; }
-  </style>
+/* ── KEYFRAMES ── */
+@keyframes fsd{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SEARCH STATES ── */
+.card.all-hidden{opacity:.25!important;pointer-events:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .ginput-row{flex-direction:column}
+  .hstats{gap:28px}
+}
+
+#admin-content{display:none}
+#admin-content.unlocked{display:block}
+</style>
 </head>
 <body>
 
-<!-- Floating particles -->
-<div id="particles"></div>
+<div id="pts"></div>
 
-<!-- ═══════════════ HERO ═══════════════ -->
+<!-- ══ HERO ══ -->
 <header class="hero">
-  <div class="hero-badge">Mevitra Pride Roleplay &mdash; v2</div>
-  <h1>Command <span>Reference</span></h1>
-  <p class="hero-sub">Daftar lengkap semua command in-game &mdash; Player, Faction &amp; Admin</p>
-  <div class="hero-stats">
-    <div class="stat"><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Total CMD</div></div>
-    <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Kategori</div></div>
-    <div class="stat"><div class="stat-num">SA-MP</div><div class="stat-lbl">Platform</div></div>
+  <div class="hbadge">Mevitra Pride Roleplay &mdash; v2</div>
+  <h1>Command <em>Reference</em></h1>
+  <p class="hsub">Daftar lengkap semua command in-game &mdash; Player, Faction &amp; Admin</p>
+  <div class="hstats">
+    <div class="hstat"><div class="n" id="stat-t">0</div><div class="l">Total CMD</div></div>
+    <div class="hstat"><div class="n">12</div><div class="l">Kategori</div></div>
+    <div class="hstat"><div class="n">SA‑MP</div><div class="l">Platform</div></div>
   </div>
 </header>
 
-<!-- ═══════════════ SEARCH ═══════════════ -->
-<div class="search-wrap">
-  <span class="search-icon">🔍</span>
-  <input type="text" id="search" placeholder="Cari command... (contoh: /stats, /jail, /bisnis)" autocomplete="off" spellcheck="false" />
+<!-- ══ SEARCH ══ -->
+<div class="srch-wrap">
+  <input type="text" id="srch" placeholder="Cari command... (contoh: /stats, /jail, /bisnis)" autocomplete="off" spellcheck="false"/>
+  <span class="srch-ic">⌕</span>
 </div>
 
-<!-- ═══════════════ MAIN CONTENT ═══════════════ -->
-<div class="container">
+<!-- ══ MAIN ══ -->
+<div class="wrap">
 
-  <!-- ── BOOMBOX TIP ── -->
-  <div class="info-box" id="boombox-tip">
-    <div class="icon">🔊</div>
-    <div class="body">
-      <b>Tips Boombox:</b> Buat dapetin item Boombox, minta admin pake <code>/asetitem 1 Boombox</code>. Setelah dipasang lewat inventory, buka HP → Other → Boombox → Putar Musik. Masukkan <b>direct link MP3</b> (bukan YouTube!). Rekomendasi: upload lagu ke <b>archive.org</b> lalu copy link-nya.
-    </div>
+  <div class="hint-box">
+    <span class="hi">🔊</span>
+    <div class="hb"><b>Boombox:</b> Pasang via inventory → HP → Other → Boombox → Putar Musik → masukkan <b>direct MP3 link</b>. Gunakan <code>https://archive.org/download/[nama-upload]/lagu.mp3</code> &mdash; bukan link YouTube &amp; bukan link <code>/details/</code>.</div>
   </div>
 
-  <!-- ══════════ PLAYER COMMANDS ══════════ -->
-  <div class="section-title">🎮 Player Commands</div>
-  <div class="cat-grid" id="player-grid"></div>
+  <div class="sec-lbl">🎮 Player Commands</div>
+  <div class="grid" id="g-player"></div>
 
-  <!-- ══════════ FACTION COMMANDS ══════════ -->
-  <div class="section-title">👮 Faction & Organisasi</div>
-  <div class="cat-grid" id="faction-grid"></div>
+  <div class="sec-lbl">👮 Faction &amp; Organisasi</div>
+  <div class="grid" id="g-faction"></div>
 
-  <!-- ══════════ DYNAMIC WORLD ══════════ -->
-  <div class="section-title">🌍 Dunia & Properti</div>
-  <div class="cat-grid" id="world-grid"></div>
+  <div class="sec-lbl">🌍 Dunia &amp; Properti</div>
+  <div class="grid" id="g-world"></div>
 
-  <!-- ══════════ ENTERTAINMENT ══════════ -->
-  <div class="section-title">🎲 Hiburan & Mini-Game</div>
-  <div class="cat-grid" id="fun-grid"></div>
+  <div class="sec-lbl">🎲 Hiburan &amp; Mini-Game</div>
+  <div class="grid" id="g-fun"></div>
 
-  <!-- ══════════ ADMIN GATE ══════════ -->
-  <div class="section-title">🛡️ Admin &amp; Management</div>
+  <div class="sec-lbl">🛡️ Admin &amp; Management</div>
 
-  <div class="admin-gate" id="admin-gate">
-    <span class="gate-icon">🔐</span>
-    <div class="gate-title">Admin Area</div>
-    <div class="gate-sub">Masukkan Discord User ID kamu untuk mengakses daftar command admin & management.</div>
-    <div class="gate-input-wrap">
-      <input type="text" class="gate-input" id="discord-id-input" placeholder="Discord User ID (contoh: 923107350125084702)" maxlength="22" />
-      <button class="gate-btn" onclick="verifyAdmin()">Verifikasi</button>
+  <!-- GATE -->
+  <div class="agate" id="agate">
+    <span class="gi">🔐</span>
+    <div class="gt">Admin Area</div>
+    <div class="gs">Masukkan Discord User ID kamu untuk mengakses daftar command admin &amp; management.</div>
+    <div class="ginput-row">
+      <input class="ginput" type="text" id="did" placeholder="Discord User ID (contoh: 923107350125084702)" maxlength="22"/>
+      <button class="gbtn" onclick="verifyAdmin()">Verifikasi</button>
     </div>
-    <div class="gate-error" id="gate-error">❌ Discord ID tidak terdaftar sebagai admin.</div>
-    <div class="gate-hint">
-      Cara cari Discord ID: Aktifkan <code>Developer Mode</code> di Settings Discord → klik kanan profil → <code>Copy User ID</code>
-    </div>
+    <div class="gerr" id="gerr">❌ Discord ID tidak terdaftar sebagai admin.</div>
+    <div class="ghint">Cara cari ID: Discord Settings → Appearance → aktifkan <code>Developer Mode</code> → klik kanan profil → <code>Copy User ID</code></div>
   </div>
 
-  <!-- Admin content (hidden until unlocked) -->
+  <!-- ADMIN CONTENT -->
   <div id="admin-content">
-    <div class="unlocked-banner">
-      <span class="icon">✅</span>
-      <div>
-        <div class="msg">Akses Admin Diberikan</div>
-        <div class="sub">Kamu diverifikasi sebagai admin Mevitra Pride. Jangan share halaman ini sembarangan.</div>
+    <div class="ubanner">
+      <span class="uico">✅</span>
+      <div><div class="umsg">Akses Admin Diberikan</div><div class="usub">Terverifikasi sebagai admin Mevitra Pride. Jangan share halaman ini sembarangan.</div></div>
+    </div>
+    <div class="grid" id="g-admin"></div>
+    <div class="sec-lbl" style="margin-top:36px">👑 Pengurus &amp; Management</div>
+    <div class="grid" id="g-mgmt"></div>
+  </div>
+
+</div>
+
+<!-- ══ FANCY PREVIEW ══ -->
+<div id="preview">
+  <div class="pv-box">
+    <div class="pv-top">
+      <div class="pv-ico" id="pv-ico">💻</div>
+      <div class="pv-cmd-wrap">
+        <div class="pv-cmd" id="pv-cmd">/command</div>
+        <div class="pv-cat" id="pv-cat">Kategori</div>
       </div>
     </div>
-    <div class="cat-grid" id="admin-grid"></div>
-    <div class="section-title" style="margin-top:32px;">👑 Pengurus &amp; Management</div>
-    <div class="cat-grid" id="mgmt-grid"></div>
+    <div class="pv-divider"></div>
+    <div class="pv-desc" id="pv-desc">Deskripsi command.</div>
+    <div class="pv-footer">
+      <span class="pv-badge" id="pv-badge">player</span>
+    </div>
   </div>
-
 </div>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
 <footer>
   <p>Mevitra Pride Roleplay &mdash; <span>©2025</span> &mdash; Dibuat untuk keperluan internal server</p>
-  <p style="margin-top:6px; font-size:11px;">Untuk menambah/hapus admin ID: edit bagian <code style="color:var(--orange)">ADMIN_IDS</code> di source code halaman ini</p>
+  <p style="margin-top:6px;font-size:10px">Tambah/hapus admin ID: edit <code style="color:var(--o)">ADMIN_IDS</code> di source code</p>
 </footer>
 
 <script>
-/* ═══════════════════════════════════════════════
-   CONFIG: Tambah/hapus Discord ID admin di sini
-   ═══════════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   CONFIG
+════════════════════════════════════════ */
 const ADMIN_IDS = [
-  "923107350125084702",   // Owner
-  // tambah ID lain di bawah ini, format: "ID_DISCORD_DISINI",
+  "923107350125084702",  // Owner
+  // Tambah Discord ID admin lain di sini:
+  // "ID_DISCORD",       // Nama Admin
 ];
 
-/* ═══════════════════════════════════════════════
-   DATA: Semua command beserta deskripsi & kategori
-   ═══════════════════════════════════════════════ */
-const CATEGORIES = {
-
-  /* ─── PLAYER: CHAT & AKSI ─── */
-  "chat": {
-    label: "💬 Chat & Komunikasi",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/s", desc: "Bicara normal (say) di sekitar kamu" },
-      { cmd: "/b", desc: "OOC chat (out-of-character) lokal" },
-      { cmd: "/w", desc: "Bisik ke player terdekat" },
-      { cmd: "/m", desc: "Megaphone — suara keras ke area luas" },
-      { cmd: "/me", desc: "Deskripsi aksi karakter (RP action)" },
-      { cmd: "/do", desc: "Deskripsi situasi/lingkungan (RP)" },
-      { cmd: "/pm [id] [pesan]", desc: "Kirim pesan privat ke player" },
-      { cmd: "/apm [id] [pesan]", desc: "PM anonymous (tanpa nama)" },
-      { cmd: "/r [pesan]", desc: "Bicara di radio faction" },
-      { cmd: "/d [pesan]", desc: "Chat faction (department)" },
-      { cmd: "/od [pesan]", desc: "OOC faction chat" },
-      { cmd: "/f [pesan]", desc: "Chat keluarga/families" },
-      { cmd: "/sv [frekuensi]", desc: "Set frekuensi radio" },
-      { cmd: "/vkeys", desc: "Toggle voice key radio" },
-      { cmd: "/tac", desc: "Toggle radio tactical mode" },
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+const CATS = [
+  {
+    key:"chat", grid:"g-player", icon:"💬", name:"Chat & Komunikasi", type:"player",
+    cmds:[
+      {c:"/s",d:"Bicara normal di sekitar kamu"},
+      {c:"/b",d:"OOC chat lokal (out-of-character)"},
+      {c:"/w",d:"Bisik ke player terdekat"},
+      {c:"/m",d:"Megaphone — suara keras ke area luas"},
+      {c:"/me [aksi]",d:"Deskripsi aksi karakter (RP action)"},
+      {c:"/do [situasi]",d:"Deskripsi situasi/lingkungan (RP)"},
+      {c:"/pm [id] [pesan]",d:"Kirim pesan privat ke player"},
+      {c:"/apm [id] [pesan]",d:"PM anonymous tanpa nama pengirim"},
+      {c:"/r [pesan]",d:"Bicara di radio faction"},
+      {c:"/d [pesan]",d:"Chat faction (department)"},
+      {c:"/od [pesan]",d:"OOC faction chat"},
+      {c:"/f [pesan]",d:"Chat keluarga / families"},
+      {c:"/sv [frekuensi]",d:"Set frekuensi radio kamu"},
+      {c:"/vkeys",d:"Toggle key radio voice aktif"},
+      {c:"/tac",d:"Toggle mode radio taktis"},
     ]
   },
-
-  /* ─── PLAYER: UMUM ─── */
-  "player-general": {
-    label: "👤 Karakter & Umum",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/stats", desc: "Lihat statistik karakter kamu" },
-      { cmd: "/flist", desc: "Lihat daftar faction dan jumlah on-duty" },
-      { cmd: "/fonline", desc: "Lihat member online dalam faction kamu" },
-      { cmd: "/elist", desc: "Daftar animasi & emote" },
-      { cmd: "/fixme", desc: "Laporan bug visual / karakter stuck / frozen" },
-      { cmd: "/settings", desc: "Buka pengaturan akun kamu" },
-      { cmd: "/fps", desc: "Lihat FPS dan info koneksi kamu" },
-      { cmd: "/saving", desc: "Simpan data karakter manual" },
-      { cmd: "/cursor", desc: "Toggle kursor mouse" },
-      { cmd: "/id [id]", desc: "Lihat info singkat player berdasarkan ID" },
-      { cmd: "/sid", desc: "Sembunyikan/tampilkan nametag kamu" },
-      { cmd: "/near", desc: "Lihat player terdekat di sekitarmu" },
-      { cmd: "/ado", desc: "Toggle display karakter (animasi idle)" },
-      { cmd: "/evipname", desc: "Edit nama VIP kamu" },
-      { cmd: "/sc", desc: "Buka menu skin/clothes" },
-      { cmd: "/sion", desc: "Toggle status online/AFK" },
-      { cmd: "/skipcs", desc: "Skip cutscene" },
-      { cmd: "/rst", desc: "Reset skin/animasi karakter" },
+  {
+    key:"pgeneral", grid:"g-player", icon:"👤", name:"Karakter & Umum", type:"player",
+    cmds:[
+      {c:"/stats",d:"Lihat statistik karakter kamu"},
+      {c:"/flist",d:"Daftar faction dan jumlah on-duty"},
+      {c:"/fonline",d:"Member online dalam faction kamu"},
+      {c:"/elist",d:"Daftar animasi & emote tersedia"},
+      {c:"/fixme",d:"Laporan bug visual / karakter stuck / frozen"},
+      {c:"/settings",d:"Buka pengaturan akun kamu"},
+      {c:"/fps",d:"Lihat FPS dan info koneksi"},
+      {c:"/saving",d:"Simpan data karakter secara manual"},
+      {c:"/cursor",d:"Toggle kursor mouse"},
+      {c:"/id [id]",d:"Info singkat player berdasarkan ID"},
+      {c:"/sid",d:"Sembunyikan / tampilkan nametag"},
+      {c:"/near",d:"Lihat player terdekat di sekitarmu"},
+      {c:"/ado",d:"Toggle display karakter (animasi idle)"},
+      {c:"/evipname",d:"Edit nama VIP kamu"},
+      {c:"/sc",d:"Buka menu skin / clothes"},
+      {c:"/sion",d:"Toggle status online / AFK"},
+      {c:"/skipcs",d:"Skip cutscene yang sedang berjalan"},
+      {c:"/rst",d:"Reset skin dan animasi karakter"},
+      {c:"/sm",d:"Lihat statistik server saat ini"},
     ]
   },
-
-  /* ─── PLAYER: AKSI DUNIA ─── */
-  "player-world": {
-    label: "🏃 Aksi & Interaksi Dunia",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/carry [id]", desc: "Gendong/bawa player lain" },
-      { cmd: "/uncarry", desc: "Lepaskan player yang sedang digendong" },
-      { cmd: "/pulltrunk", desc: "Buka bagasi kendaraan terdekat" },
-      { cmd: "/exittrunk", desc: "Keluar dari bagasi kendaraan" },
-      { cmd: "/skydive", desc: "Skydive / lompat dari ketinggian" },
-      { cmd: "/dice", desc: "Lempar dadu (roleplay gambling)" },
-      { cmd: "/duplikat", desc: "Duplikat karakter untuk kebutuhan RP" },
-      { cmd: "/delay [detik]", desc: "Countdown timer di chat" },
-      { cmd: "/cl", desc: "Cek lisensi mengemudi/senjata kamu" },
-      { cmd: "/weapon", desc: "Lihat info senjata yang dibawa" },
-      { cmd: "/stopsmoke", desc: "Hentikan efek asap rokok" },
-      { cmd: "/autowalk", desc: "Toggle auto-walk karakter" },
-      { cmd: "/xgun", desc: "Cek senjata yang sedang dipegang" },
-      { cmd: "/attachedit", desc: "Edit attachment object pada karakter" },
-      { cmd: "/flashlight", desc: "Toggle senter / flashlight" },
-      { cmd: "/sb", desc: "Toggle seatbelt kendaraan" },
-      { cmd: "/seatbelt", desc: "Toggle sabuk pengaman" },
+  {
+    key:"paction", grid:"g-player", icon:"🏃", name:"Aksi & Interaksi Dunia", type:"player",
+    cmds:[
+      {c:"/carry [id]",d:"Gendong / bawa player lain"},
+      {c:"/uncarry",d:"Lepaskan player yang sedang digendong"},
+      {c:"/pulltrunk",d:"Buka bagasi kendaraan terdekat"},
+      {c:"/exittrunk",d:"Keluar dari bagasi kendaraan"},
+      {c:"/skydive",d:"Lompat / skydive dari ketinggian"},
+      {c:"/dice",d:"Lempar dadu (roleplay gambling)"},
+      {c:"/duplikat",d:"Duplikat karakter untuk kebutuhan RP"},
+      {c:"/delay [detik]",d:"Countdown timer di chat"},
+      {c:"/cl",d:"Cek lisensi mengemudi / senjata kamu"},
+      {c:"/weapon",d:"Info senjata yang sedang dibawa"},
+      {c:"/stopsmoke",d:"Hentikan efek asap rokok"},
+      {c:"/autowalk",d:"Toggle auto-walk karakter"},
+      {c:"/xgun",d:"Cek senjata yang sedang dipegang"},
+      {c:"/attachedit",d:"Edit attachment object pada karakter"},
+      {c:"/flashlight",d:"Toggle senter / flashlight"},
+      {c:"/sb",d:"Toggle seatbelt kendaraan"},
     ]
   },
-
-  /* ─── PLAYER: KENDARAAN ─── */
-  "vehicle-player": {
-    label: "🚗 Kendaraan (Player)",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/en", desc: "Nyalakan/matikan mesin kendaraan" },
-      { cmd: "/windows", desc: "Buka/tutup jendela kendaraan" },
-      { cmd: "/eject [id]", desc: "Keluarkan penumpang dari kendaraan" },
-      { cmd: "/tow [id]", desc: "Derek kendaraan lain" },
-      { cmd: "/untow", desc: "Lepaskan kendaraan yang ditarik" },
-      { cmd: "/sl", desc: "Kunci/buka kunci kendaraan" },
-      { cmd: "/sellveh [id] [harga]", desc: "Jual kendaraan pribadi ke player lain" },
-      { cmd: "/sendveh [id]", desc: "Kirim kendaraan ke garasi" },
-      { cmd: "/takeoutveh [id]", desc: "Keluarkan kendaraan dari garasi" },
-      { cmd: "/respawnveh", desc: "Respawn kendaraan milikmu" },
-      { cmd: "/trunkfix", desc: "Fix bagasi kendaraan yang stuck" },
-      { cmd: "/buymod", desc: "Beli modifikasi kendaraan di workshop" },
-      { cmd: "/cvc", desc: "Cek kendaraan terdekat" },
-      { cmd: "/fcrash", desc: "Laporan tabrakan kendaraan" },
-      { cmd: "/vinvis", desc: "Toggle invisibility kendaraan" },
+  {
+    key:"pveh", grid:"g-player", icon:"🚗", name:"Kendaraan (Player)", type:"player",
+    cmds:[
+      {c:"/en",d:"Nyalakan / matikan mesin kendaraan"},
+      {c:"/windows",d:"Buka / tutup jendela kendaraan"},
+      {c:"/eject [id]",d:"Keluarkan penumpang dari kendaraan"},
+      {c:"/tow [id]",d:"Derek kendaraan lain"},
+      {c:"/untow",d:"Lepaskan kendaraan yang ditarik"},
+      {c:"/sl",d:"Kunci / buka kunci kendaraan"},
+      {c:"/sellveh [id] [harga]",d:"Jual kendaraan pribadi ke player lain"},
+      {c:"/sendveh [id]",d:"Kirim kendaraan ke garasi"},
+      {c:"/takeoutveh [id]",d:"Keluarkan kendaraan dari garasi"},
+      {c:"/respawnveh",d:"Respawn kendaraan milikmu"},
+      {c:"/trunkfix",d:"Fix bagasi kendaraan yang stuck"},
+      {c:"/buymod",d:"Beli modifikasi kendaraan di workshop"},
+      {c:"/cvc",d:"Cek kendaraan terdekat"},
+      {c:"/vinvis",d:"Toggle invisibility kendaraan"},
     ]
   },
-
-  /* ─── PLAYER: KOMUNIKASI KHUSUS ─── */
-  "player-special": {
-    label: "📱 Fitur Khusus",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/cmusik", desc: "Hentikan musik yang sedang diputar" },
-      { cmd: "/takebb", desc: "Ambil kembali boombox yang sudah dipasang (harus dekat 3m)" },
-      { cmd: "/helpbb", desc: "Lihat panduan penggunaan boombox" },
-      { cmd: "/ems", desc: "Panggil EMS terdekat" },
-      { cmd: "/dokterlokal", desc: "Beli obat dari dokter lokal" },
-      { cmd: "/accept", desc: "Terima permintaan (cuff, escort, dll)" },
-      { cmd: "/911 [pesan]", desc: "Hubungi kepolisian darurat" },
-      { cmd: "/222 [pesan]", desc: "Hubungi EMS darurat" },
-      { cmd: "/pm [id]", desc: "Kirim pesan privat ke player" },
-      { cmd: "/report [pesan]", desc: "Buat laporan ke admin" },
-      { cmd: "/ask [pesan]", desc: "Tanya ke admin online" },
-      { cmd: "/ar", desc: "Lihat status laporanmu" },
-      { cmd: "/sm", desc: "Lihat statistik server saat ini" },
-      { cmd: "/aotot", desc: "Toggle auto-otot (muscle flex RP)" },
+  {
+    key:"pspecial", grid:"g-player", icon:"📱", name:"Fitur Khusus", type:"player",
+    cmds:[
+      {c:"/cmusik",d:"Hentikan musik yang sedang diputar untukmu"},
+      {c:"/takebb",d:"Ambil kembali boombox yang dipasang (harus dalam radius 3m)"},
+      {c:"/helpbb",d:"Lihat panduan penggunaan boombox"},
+      {c:"/ems",d:"Panggil EMS terdekat"},
+      {c:"/dokterlokal",d:"Beli obat dari dokter lokal"},
+      {c:"/accept",d:"Terima permintaan (cuff, escort, dll)"},
+      {c:"/911 [pesan]",d:"Hubungi kepolisian dalam keadaan darurat"},
+      {c:"/222 [pesan]",d:"Hubungi EMS dalam keadaan darurat"},
+      {c:"/report [pesan]",d:"Buat laporan ke admin"},
+      {c:"/ask [pesan]",d:"Tanya ke admin yang online"},
+      {c:"/ar",d:"Lihat status laporanmu"},
+      {c:"/aotot",d:"Toggle auto-otot (muscle flex RP)"},
+      {c:"/fashion",d:"Buka menu fashion dan aksesori"},
+      {c:"/tag [teks]",d:"Set tag di atas kepala karakter"},
     ]
   },
-
-  /* ─── ANIMASI ─── */
-  "animation": {
-    label: "🕺 Animasi & Emote",
-    grid: "player-grid",
-    cmds: [
-      { cmd: "/e [nama]", desc: "Mainkan animasi/emote" },
-      { cmd: "/elist", desc: "Daftar semua animasi tersedia" },
-      { cmd: "/eilist", desc: "Daftar animasi interaksi" },
-      { cmd: "/eprop [animasi]", desc: "Animasi dengan prop/object" },
-      { cmd: "/einter", desc: "Daftar animasi interior" },
-      { cmd: "/animnear", desc: "Lihat animasi player di sekitarmu" },
-      { cmd: "/stopanims", desc: "Hentikan semua animasi" },
-      { cmd: "/anims", desc: "Buka menu animasi lengkap" },
-      { cmd: "/aindex", desc: "Index animasi admin (lihat semua)" },
-      { cmd: "/attachedit", desc: "Edit attachment pada karakter saat animasi" },
+  {
+    key:"anim", grid:"g-player", icon:"🕺", name:"Animasi & Emote", type:"player",
+    cmds:[
+      {c:"/e [nama]",d:"Mainkan animasi / emote"},
+      {c:"/elist",d:"Daftar semua animasi tersedia"},
+      {c:"/eilist",d:"Daftar animasi interaksi"},
+      {c:"/eprop [animasi]",d:"Animasi dengan prop / object"},
+      {c:"/einter",d:"Daftar animasi interior"},
+      {c:"/animnear",d:"Lihat animasi player di sekitarmu"},
+      {c:"/stopanims",d:"Hentikan semua animasi yang aktif"},
+      {c:"/anims",d:"Buka menu animasi lengkap"},
     ]
   },
-
-  /* ─── FACTION: POLISI ─── */
-  "police": {
-    label: "🚔 Kepolisian (SAPD)",
-    grid: "faction-grid",
-    cmds: [
-      { cmd: "/callsign [nomor]", desc: "Set callsign unit kepolisian" },
-      { cmd: "/mdt", desc: "Buka MDT (Mobile Data Terminal)" },
-      { cmd: "/taser [id]", desc: "Gunakan taser ke player" },
-      { cmd: "/tackle [id]", desc: "Tackle / jatuhkan player" },
-      { cmd: "/flare", desc: "Pasang flare/light di jalan" },
-      { cmd: "/destroyflare", desc: "Hancurkan flare yang dipasang" },
-      { cmd: "/togsiren", desc: "Toggle sirene kendaraan polisi" },
-      { cmd: "/trace [id]", desc: "Lacak posisi player (butuh ijin)" },
-      { cmd: "/tepi", desc: "Perintahkan kendaraan menepi" },
-      { cmd: "/tackle [id]", desc: "Gulingkan player ke tanah" },
-      { cmd: "/makegunlic", desc: "Buat lisensi senjata untuk player" },
-      { cmd: "/takesim", desc: "Sita SIM player" },
-      { cmd: "/takeskck", desc: "Sita SKCK player" },
-      { cmd: "/takegunlic", desc: "Sita lisensi senjata" },
-      { cmd: "/takektp", desc: "Sita KTP player" },
-      { cmd: "/takeradio", desc: "Sita radio player" },
-      { cmd: "/makeradio", desc: "Buat radio untuk player" },
-      { cmd: "/makekta", desc: "Buat KTA (kartu tanda anggota)" },
-      { cmd: "/makesks", desc: "Buat SKS (Surat Keterangan Sehat)" },
-      { cmd: "/makebpjs", desc: "Buat BPJS untuk player" },
-      { cmd: "/makeskck [id]", desc: "Buat SKCK untuk player" },
+  {
+    key:"police", grid:"g-faction", icon:"🚔", name:"Kepolisian (SAPD)", type:"faction",
+    cmds:[
+      {c:"/callsign [nomor]",d:"Set callsign unit kepolisian"},
+      {c:"/mdt",d:"Buka MDT (Mobile Data Terminal)"},
+      {c:"/taser [id]",d:"Gunakan taser ke player"},
+      {c:"/tackle [id]",d:"Gulingkan / tackle player ke tanah"},
+      {c:"/flare",d:"Pasang flare / light di jalan"},
+      {c:"/destroyflare",d:"Hancurkan flare yang dipasang"},
+      {c:"/togsiren",d:"Toggle sirene kendaraan polisi"},
+      {c:"/trace [id]",d:"Lacak posisi player (butuh izin)"},
+      {c:"/tepi",d:"Perintahkan kendaraan menepi"},
+      {c:"/takegunlic [id]",d:"Sita lisensi senjata player"},
+      {c:"/takesim [id]",d:"Sita SIM player"},
+      {c:"/takeskck [id]",d:"Sita SKCK player"},
+      {c:"/takektp [id]",d:"Sita KTP player"},
+      {c:"/takeradio [id]",d:"Sita radio player"},
+      {c:"/makekta [id]",d:"Buat KTA (kartu tanda anggota)"},
+      {c:"/makesks [id]",d:"Buat SKS (Surat Keterangan Sehat)"},
+      {c:"/makebpjs [id]",d:"Buat BPJS untuk player"},
+      {c:"/makeskck [id]",d:"Buat SKCK untuk player"},
     ]
   },
-
-  /* ─── FACTION: UMUM ─── */
-  "faction-general": {
-    label: "🏛️ Faction Umum",
-    grid: "faction-grid",
-    cmds: [
-      { cmd: "/aduty", desc: "Toggle on/off duty admin" },
-      { cmd: "/fhelp", desc: "Panduan command faction kamu" },
-      { cmd: "/fa [pesan]", desc: "Pengumuman/announce faction" },
-      { cmd: "/clear", desc: "Bersihkan chat faction" },
-      { cmd: "/g", desc: "Chat geng/gang lokal" },
-      { cmd: "/bisnis", desc: "Buka menu bisnis yang dimiliki faction" },
-      { cmd: "/fgarage", desc: "Buka garasi faction" },
-      { cmd: "/carsteal", desc: "Sistem curi kendaraan" },
-      { cmd: "/csinfo", desc: "Info carsteal saat ini" },
-      { cmd: "/blacklist [id]", desc: "Blacklist player dari faction/area" },
-      { cmd: "/unblacklist [id]", desc: "Hapus blacklist player" },
-      { cmd: "/families", desc: "Lihat info keluarga/gang" },
-      { cmd: "/famcreate [nama]", desc: "Buat keluarga baru" },
-      { cmd: "/famdelete [id]", desc: "Hapus keluarga" },
-      { cmd: "/famedit [id]", desc: "Edit keluarga" },
-      { cmd: "/famonline", desc: "Lihat member keluarga online" },
-      { cmd: "/setfamilies [id] [fam]", desc: "Set keluarga player" },
+  {
+    key:"faction", grid:"g-faction", icon:"🏛️", name:"Faction Umum", type:"faction",
+    cmds:[
+      {c:"/fhelp",d:"Panduan command faction kamu"},
+      {c:"/fa [pesan]",d:"Pengumuman / announce faction"},
+      {c:"/clear",d:"Bersihkan chat faction"},
+      {c:"/g",d:"Chat geng / gang lokal"},
+      {c:"/bisnis",d:"Buka menu bisnis yang dimiliki faction"},
+      {c:"/fgarage",d:"Buka garasi faction"},
+      {c:"/families",d:"Lihat info keluarga / gang"},
+      {c:"/famcreate [nama]",d:"Buat keluarga baru"},
+      {c:"/famonline",d:"Lihat member keluarga yang online"},
+      {c:"/setfamilies [id] [fam]",d:"Set keluarga player"},
+      {c:"/blacklist [id]",d:"Blacklist player dari faction / area"},
+      {c:"/unblacklist [id]",d:"Hapus blacklist player"},
     ]
   },
-
-  /* ─── FACTION: PEKERJAAN ─── */
-  "jobs": {
-    label: "💼 Pekerjaan (Jobs)",
-    grid: "faction-grid",
-    cmds: [
-      { cmd: "/taxiduty", desc: "Toggle duty sopir taksi (Trans)" },
-      { cmd: "/acceptorder", desc: "Terima order pengiriman" },
-      { cmd: "/122", desc: "Dispatch Trans Kota Mevitra" },
-      { cmd: "/110", desc: "Dispatch Kepolisian" },
-      { cmd: "/111", desc: "Dispatch EMS" },
-      { cmd: "/tandu [id]", desc: "Bawa player dengan tandu (EMS)" },
-      { cmd: "/service", desc: "Buka menu servis kendaraan (Bengkel)" },
-      { cmd: "/workshopmenu", desc: "Menu workshop bengkel" },
-      { cmd: "/wsa", desc: "Mulai servis kendaraan" },
-      { cmd: "/takekit", desc: "Ambil toolkit listrik (Electrician)" },
-      { cmd: "/toggleelectric", desc: "Toggle pekerjaan elektrisian" },
-      { cmd: "/buyplant [id]", desc: "Beli tanaman ladang" },
-      { cmd: "/sellplant", desc: "Jual hasil panen ladang" },
-      { cmd: "/destroypacket", desc: "Hancurkan paket smuggler" },
-      { cmd: "/tracepacket", desc: "Lacak paket smuggler" },
-      { cmd: "/resetsmuggler", desc: "Reset job smuggler" },
-      { cmd: "/setpacket [pos]", desc: "Set posisi paket smuggler" },
+  {
+    key:"jobs", grid:"g-faction", icon:"💼", name:"Pekerjaan (Jobs)", type:"faction",
+    cmds:[
+      {c:"/taxiduty",d:"Toggle duty sopir taksi (Trans)"},
+      {c:"/acceptorder",d:"Terima order pengiriman"},
+      {c:"/122",d:"Dispatch Trans Kota Mevitra"},
+      {c:"/110",d:"Dispatch Kepolisian"},
+      {c:"/111",d:"Dispatch EMS"},
+      {c:"/tandu [id]",d:"Bawa player dengan tandu (EMS)"},
+      {c:"/service",d:"Buka menu servis kendaraan (Bengkel)"},
+      {c:"/workshopmenu",d:"Menu workshop bengkel"},
+      {c:"/wsa",d:"Mulai proses servis kendaraan"},
+      {c:"/takekit",d:"Ambil toolkit listrik (Electrician)"},
+      {c:"/toggleelectric",d:"Toggle pekerjaan elektrisian"},
+      {c:"/buyplant [id]",d:"Beli tanaman ladang"},
+      {c:"/sellplant",d:"Jual hasil panen ladang"},
     ]
   },
-
-  /* ─── WORLD: PROPERTI ─── */
-  "property": {
-    label: "🏠 Rumah & Properti",
-    grid: "world-grid",
-    cmds: [
-      { cmd: "/buyhouse [id]", desc: "Beli rumah yang tersedia" },
-      { cmd: "/sellhouse [id]", desc: "Jual rumah milikmu" },
-      { cmd: "/edithouse [id]", desc: "Edit properti rumah (admin)" },
-      { cmd: "/customint [id]", desc: "Custom interior rumah" },
-      { cmd: "/addhouse [info]", desc: "Tambah rumah baru (admin)" },
-      { cmd: "/addrusun", desc: "Tambah unit rusun (admin)" },
-      { cmd: "/editrusun [id]", desc: "Edit rusun" },
-      { cmd: "/basement", desc: "Buka basement area" },
-      { cmd: "/addgudang", desc: "Tambah gudang baru (admin)" },
-      { cmd: "/editgudang [id]", desc: "Edit gudang" },
-      { cmd: "/removegudang [id]", desc: "Hapus gudang" },
+  {
+    key:"property", grid:"g-world", icon:"🏠", name:"Rumah & Properti", type:"player",
+    cmds:[
+      {c:"/buyhouse [id]",d:"Beli rumah yang tersedia"},
+      {c:"/sellhouse [id]",d:"Jual rumah milikmu"},
+      {c:"/customint [id]",d:"Custom interior rumah"},
+      {c:"/basement",d:"Buka basement area"},
+      {c:"/addhouse [info]",d:"Tambah rumah baru (admin)"},
+      {c:"/edithouse [id]",d:"Edit properti rumah (admin)"},
+      {c:"/addrusun",d:"Tambah unit rusun (admin)"},
+      {c:"/editrusun [id]",d:"Edit rusun (admin)"},
+      {c:"/addgudang",d:"Tambah gudang baru (admin)"},
+      {c:"/editgudang [id]",d:"Edit gudang (admin)"},
     ]
   },
-
-  /* ─── WORLD: BISNIS & EKONOMI ─── */
-  "business": {
-    label: "🏪 Bisnis & Ekonomi",
-    grid: "world-grid",
-    cmds: [
-      { cmd: "/bisnis [id]", desc: "Interaksi dengan bisnis terdekat" },
-      { cmd: "/bisnismenu [id]", desc: "Buka menu manajemen bisnis" },
-      { cmd: "/bisproduct [id]", desc: "Kelola produk bisnis" },
-      { cmd: "/bm [id]", desc: "Buka brankas bisnis" },
-      { cmd: "/bwithdraw [id] [jml]", desc: "Tarik uang dari brankas bisnis" },
-      { cmd: "/addbisnis [info]", desc: "Tambah bisnis baru (admin)" },
-      { cmd: "/editbisnis [id]", desc: "Edit bisnis" },
-      { cmd: "/createbisnis", desc: "Buat bisnis dari nol" },
-      { cmd: "/addpasar", desc: "Tambah stan pasar (admin)" },
-      { cmd: "/addwarung [info]", desc: "Tambah warung (admin)" },
-      { cmd: "/addrental [info]", desc: "Tambah kendaraan rental (admin)" },
-      { cmd: "/addatm", desc: "Tambah ATM (admin)" },
+  {
+    key:"business", grid:"g-world", icon:"🏪", name:"Bisnis & Ekonomi", type:"player",
+    cmds:[
+      {c:"/bisnis [id]",d:"Interaksi dengan bisnis terdekat"},
+      {c:"/bisnismenu [id]",d:"Buka menu manajemen bisnis"},
+      {c:"/bisproduct [id]",d:"Kelola produk bisnis"},
+      {c:"/bm [id]",d:"Buka brankas bisnis"},
+      {c:"/bwithdraw [id] [jml]",d:"Tarik uang dari brankas bisnis"},
+      {c:"/addbisnis [info]",d:"Tambah bisnis baru (admin)"},
+      {c:"/editbisnis [id]",d:"Edit bisnis (admin)"},
+      {c:"/addpasar",d:"Tambah stan pasar (admin)"},
+      {c:"/addwarung [info]",d:"Tambah warung (admin)"},
+      {c:"/addrental [info]",d:"Tambah kendaraan rental (admin)"},
+      {c:"/addatm",d:"Tambah ATM (admin)"},
     ]
   },
-
-  /* ─── WORLD: GATE, DOOR, OBJECT ─── */
-  "mapping": {
-    label: "🗺️ Mapping & Dunia Dinamis",
-    grid: "world-grid",
-    cmds: [
-      { cmd: "/createobject [id]", desc: "Buat object dinamis di posisimu" },
-      { cmd: "/editobject [id]", desc: "Edit object dinamis" },
-      { cmd: "/deleteobject [id]", desc: "Hapus object" },
-      { cmd: "/clone [id]", desc: "Duplikat object" },
-      { cmd: "/createobjecttext [id]", desc: "Buat text di atas object" },
-      { cmd: "/addgate [info]", desc: "Tambah gerbang dinamis" },
-      { cmd: "/editgate [id]", desc: "Edit gerbang" },
-      { cmd: "/createdoor [info]", desc: "Buat pintu interaktif" },
-      { cmd: "/editdoor [id]", desc: "Edit pintu" },
-      { cmd: "/addlabel [teks]", desc: "Tambah 3D text label" },
-      { cmd: "/editlabel [id]", desc: "Edit label" },
-      { cmd: "/removelabel [id]", desc: "Hapus label" },
-      { cmd: "/addicon [info]", desc: "Tambah map icon" },
-      { cmd: "/editicon [id]", desc: "Edit icon" },
-      { cmd: "/destroyicon [id]", desc: "Hapus icon" },
-      { cmd: "/addbutton [info]", desc: "Tambah tombol interaksi" },
-      { cmd: "/editbutton [id]", desc: "Edit tombol" },
-      { cmd: "/removebutton [id]", desc: "Hapus tombol" },
-      { cmd: "/addactor [info]", desc: "Tambah NPC actor" },
-      { cmd: "/editactor [id]", desc: "Edit actor" },
-      { cmd: "/destroyactor [id]", desc: "Hapus actor" },
+  {
+    key:"mapping", grid:"g-world", icon:"🗺️", name:"Mapping & Dunia Dinamis", type:"admin",
+    cmds:[
+      {c:"/createobject [id]",d:"Buat object dinamis di posisimu"},
+      {c:"/editobject [id]",d:"Edit object dinamis"},
+      {c:"/deleteobject [id]",d:"Hapus object"},
+      {c:"/clone [id]",d:"Duplikat object"},
+      {c:"/addgate [info]",d:"Tambah gerbang dinamis"},
+      {c:"/editgate [id]",d:"Edit gerbang"},
+      {c:"/createdoor [info]",d:"Buat pintu interaktif"},
+      {c:"/editdoor [id]",d:"Edit pintu"},
+      {c:"/addlabel [teks]",d:"Tambah 3D text label"},
+      {c:"/removelabel [id]",d:"Hapus label"},
+      {c:"/addicon [info]",d:"Tambah map icon"},
+      {c:"/destroyicon [id]",d:"Hapus icon"},
+      {c:"/addbutton [info]",d:"Tambah tombol interaksi"},
+      {c:"/removebutton [id]",d:"Hapus tombol"},
+      {c:"/addactor [info]",d:"Tambah NPC actor"},
+      {c:"/destroyactor [id]",d:"Hapus actor"},
     ]
   },
-
-  /* ─── ENTERTAINMENT ─── */
-  "entertainment": {
-    label: "🎰 Blackjack & Casino",
-    grid: "fun-grid",
-    cmds: [
-      { cmd: "/bjoin [meja]", desc: "Gabung meja blackjack" },
-      { cmd: "/bleave", desc: "Keluar dari meja blackjack" },
-      { cmd: "/bbet [jumlah]", desc: "Pasang taruhan blackjack" },
-      { cmd: "/bhit", desc: "Ambil kartu tambahan (Hit)" },
-      { cmd: "/bstand", desc: "Berhenti ambil kartu (Stand)" },
-      { cmd: "/bdouble", desc: "Double down taruhan" },
-      { cmd: "/createbjtable [info]", desc: "Buat meja blackjack (admin)" },
-      { cmd: "/removebjtable [id]", desc: "Hapus meja blackjack (admin)" },
-      { cmd: "/spin", desc: "Putar slot machine" },
-      { cmd: "/changebet [jumlah]", desc: "Ganti taruhan slot machine" },
-      { cmd: "/cvc", desc: "Cek kemenangan slot terakhir" },
+  {
+    key:"blackjack", grid:"g-fun", icon:"🎰", name:"Blackjack & Kasino", type:"player",
+    cmds:[
+      {c:"/bjoin [meja]",d:"Gabung meja blackjack"},
+      {c:"/bleave",d:"Keluar dari meja blackjack"},
+      {c:"/bbet [jumlah]",d:"Pasang taruhan blackjack"},
+      {c:"/bhit",d:"Ambil kartu tambahan (Hit)"},
+      {c:"/bstand",d:"Berhenti ambil kartu (Stand)"},
+      {c:"/bdouble",d:"Double down taruhan"},
+      {c:"/spin",d:"Putar slot machine"},
+      {c:"/changebet [jumlah]",d:"Ganti taruhan slot machine"},
+      {c:"/createbjtable [info]",d:"Buat meja blackjack (admin)"},
+      {c:"/removebjtable [id]",d:"Hapus meja blackjack (admin)"},
     ]
   },
-
-  "race": {
-    label: "🏎️ Race & Kompetisi",
-    grid: "fun-grid",
-    cmds: [
-      { cmd: "/race [nama]", desc: "Buat race baru" },
-      { cmd: "/startrace", desc: "Mulai race yang sudah dibuat" },
-      { cmd: "/endrace", desc: "Akhiri race" },
-      { cmd: "/exitrace", desc: "Keluar dari race" },
-      { cmd: "/deltrack [nama]", desc: "Hapus track race" },
-      { cmd: "/records", desc: "Lihat rekor race" },
-      { cmd: "/resetrecord [nama]", desc: "Reset rekor race" },
-      { cmd: "/robbank", desc: "Mulai perampokan bank" },
+  {
+    key:"race", grid:"g-fun", icon:"🏎️", name:"Race & Kompetisi", type:"player",
+    cmds:[
+      {c:"/race [nama]",d:"Buat race baru"},
+      {c:"/startrace",d:"Mulai race yang sudah dibuat"},
+      {c:"/endrace",d:"Akhiri race"},
+      {c:"/exitrace",d:"Keluar dari race yang sedang berjalan"},
+      {c:"/deltrack [nama]",d:"Hapus track race"},
+      {c:"/records",d:"Lihat rekor race"},
+      {c:"/resetrecord [nama]",d:"Reset rekor race tertentu"},
+      {c:"/robbank",d:"Mulai aksi perampokan bank"},
+      {c:"/carsteal",d:"Sistem curi kendaraan"},
     ]
   },
-
-  "music": {
-    label: "🎵 Musik & Audio",
-    grid: "fun-grid",
-    cmds: [
-      { cmd: "/takebb", desc: "Ambil boombox yang sudah dipasang" },
-      { cmd: "/helpbb", desc: "Panduan boombox" },
-      { cmd: "/cmusik", desc: "Stop musik yang sedang diputar untukmu" },
-      { cmd: "/fashion", desc: "Buka menu fashion/aksesori" },
-      { cmd: "/tag [teks]", desc: "Set tag di atas kepala karakter" },
+  {
+    key:"admin-player", grid:"g-admin", icon:"👤", name:"Admin — Kelola Player", type:"admin",
+    cmds:[
+      {c:"/kick [id] [alasan]",d:"Kick player dari server"},
+      {c:"/ban [id] [alasan]",d:"Ban player secara permanen"},
+      {c:"/banip [id]",d:"Ban berdasarkan IP address"},
+      {c:"/unban [nama]",d:"Unban player"},
+      {c:"/unbanip [ip]",d:"Unban IP tertentu"},
+      {c:"/unbanucp [ucp]",d:"Unban berdasarkan UCP"},
+      {c:"/blockucp [id]",d:"Blokir UCP player"},
+      {c:"/ajail [id] [menit]",d:"Masukkan player ke penjara"},
+      {c:"/unjail [id]",d:"Bebaskan player dari penjara"},
+      {c:"/warn [id] [alasan]",d:"Beri peringatan ke player"},
+      {c:"/unwarn [id]",d:"Hapus warn player"},
+      {c:"/freeze [id]",d:"Bekukan gerakan player"},
+      {c:"/unfreeze [id]",d:"Bebaskan freeze player"},
+      {c:"/slap [id]",d:"Slap player (terbang ke atas)"},
+      {c:"/torture [id]",d:"Siksa player (RP punishment)"},
+      {c:"/explode [id]",d:"Ledakkan player"},
+      {c:"/acuff [id]",d:"Borgol player"},
+      {c:"/auncuff [id]",d:"Buka borgol player"},
+      {c:"/arelease [id]",d:"Release player dari tahanan"},
+      {c:"/kickall",d:"Kick semua player dari server"},
     ]
   },
-
-  /* ─── ADMIN: PLAYER MANAGEMENT ─── */
-  "admin-player": {
-    label: "👤 Admin — Kelola Player",
-    grid: "admin-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/kick [id] [alasan]", desc: "Kick player dari server" },
-      { cmd: "/ban [id] [alasan]", desc: "Ban player permanent" },
-      { cmd: "/banip [id]", desc: "Ban berdasarkan IP" },
-      { cmd: "/unban [nama]", desc: "Unban player" },
-      { cmd: "/unbanip [ip]", desc: "Unban IP tertentu" },
-      { cmd: "/unbanucp [ucp]", desc: "Unban berdasarkan UCP" },
-      { cmd: "/blockucp [id]", desc: "Blokir UCP player" },
-      { cmd: "/ajail [id] [menit] [alasan]", desc: "Masukkan player ke penjara" },
-      { cmd: "/unjail [id]", desc: "Bebaskan player dari penjara" },
-      { cmd: "/jail [id] [menit]", desc: "Jail player (singkat)" },
-      { cmd: "/warn [id] [alasan]", desc: "Beri peringatan ke player" },
-      { cmd: "/unwarn [id]", desc: "Hapus warn player" },
-      { cmd: "/awarn [id]", desc: "Warn versi admin" },
-      { cmd: "/kick [id]", desc: "Kick player" },
-      { cmd: "/freeze [id]", desc: "Bekukan gerak player" },
-      { cmd: "/unfreeze [id]", desc: "Bebaskan freeze player" },
-      { cmd: "/slap [id]", desc: "Slap player (terbang)" },
-      { cmd: "/torture [id]", desc: "Siksa player (RP punishment)" },
-      { cmd: "/explode [id]", desc: "Ledakkan player" },
-      { cmd: "/acuff [id]", desc: "Borgol player" },
-      { cmd: "/auncuff [id]", desc: "Buka borgol player" },
-      { cmd: "/aunarrest [id]", desc: "Batalkan arrest player" },
-      { cmd: "/arelease [id]", desc: "Release player dari tahanan" },
-      { cmd: "/peject [id]", desc: "Keluarkan player dari kendaraan" },
-      { cmd: "/kickall", desc: "Kick semua player" },
-      { cmd: "/kickallplayer", desc: "Kick semua non-admin" },
+  {
+    key:"admin-stats", grid:"g-admin", icon:"📊", name:"Admin — Stats & Set", type:"admin",
+    cmds:[
+      {c:"/setadmin [id] [level]",d:"Set level admin player (0–7)"},
+      {c:"/setlevel [id] [level]",d:"Set level karakter player"},
+      {c:"/setvip [id] [level]",d:"Set status VIP player"},
+      {c:"/sethp [id] [hp]",d:"Set HP player"},
+      {c:"/sethpall [hp]",d:"Set HP semua player sekaligus"},
+      {c:"/sethbe [id] [armor]",d:"Set armor / body armor player"},
+      {c:"/setmoney [id] [jml]",d:"Set uang tunai player"},
+      {c:"/givemoney [id] [jml]",d:"Beri uang ke player"},
+      {c:"/givemoneyall [jml]",d:"Beri uang ke semua player"},
+      {c:"/takemoney [id] [jml]",d:"Ambil uang dari player"},
+      {c:"/setbankmoney [id] [jml]",d:"Set uang di bank player"},
+      {c:"/setstress [id] [val]",d:"Set level stress player"},
+      {c:"/setjob [id] [job]",d:"Set pekerjaan player"},
+      {c:"/setskin [id] [skin]",d:"Ganti skin / model player"},
+      {c:"/setpaycheck [id] [jml]",d:"Set jumlah paycheck player"},
+      {c:"/astats [id]",d:"Lihat stats detail player (admin view)"},
+      {c:"/ainv [id]",d:"Lihat inventory player"},
+      {c:"/asetitem [jml] [item]",d:"Beri item ke diri sendiri (admin)"},
+      {c:"/setitem [id] [item] [jml]",d:"Beri item inventory ke player"},
+      {c:"/clearitems [id]",d:"Hapus semua item inventory player"},
+      {c:"/checkucp [id]",d:"Cek info UCP player"},
+      {c:"/checknetwork [id]",d:"Cek kualitas koneksi player"},
+      {c:"/getip [id]",d:"Lihat IP address player"},
+      {c:"/aka [id]",d:"Lihat alias / nama lain player"},
     ]
   },
-
-  /* ─── ADMIN: STATS & SET ─── */
-  "admin-stats": {
-    label: "📊 Admin — Stats & Set",
-    grid: "admin-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/setadmin [id] [level]", desc: "Set level admin player (0–7)" },
-      { cmd: "/setlevel [id] [level]", desc: "Set level karakter player" },
-      { cmd: "/setvip [id] [level]", desc: "Set status VIP player" },
-      { cmd: "/sethp [id] [hp]", desc: "Set HP player" },
-      { cmd: "/sethpall [hp]", desc: "Set HP semua player" },
-      { cmd: "/sethbe [id] [armor]", desc: "Set armor player" },
-      { cmd: "/sethbeall [armor]", desc: "Set armor semua player" },
-      { cmd: "/setmoney [id] [jml]", desc: "Set uang tunai player" },
-      { cmd: "/givemoney [id] [jml]", desc: "Beri uang ke player" },
-      { cmd: "/givemoneyall [jml]", desc: "Beri uang ke semua player" },
-      { cmd: "/takemoney [id] [jml]", desc: "Ambil uang dari player" },
-      { cmd: "/setbankmoney [id] [jml]", desc: "Set uang di bank player" },
-      { cmd: "/setam [id] [jml]", desc: "Set ammo senjata yang dipegang" },
-      { cmd: "/setstress [id] [val]", desc: "Set level stress player" },
-      { cmd: "/setstressall [val]", desc: "Set stress semua player" },
-      { cmd: "/setjob [id] [job]", desc: "Set pekerjaan player" },
-      { cmd: "/setskin [id] [skin]", desc: "Ganti skin/model player" },
-      { cmd: "/setbone [id] [bone]", desc: "Set attachment ke tulang karakter" },
-      { cmd: "/setboneall [bone]", desc: "Set attachment ke semua player" },
-      { cmd: "/setpaycheck [id] [jml]", desc: "Set jumlah paycheck player" },
-      { cmd: "/setadminname [nama]", desc: "Set nama admin tampil di log" },
-      { cmd: "/setvw [id] [vw]", desc: "Set virtual world player" },
-      { cmd: "/setint [id] [int]", desc: "Set interior player" },
-      { cmd: "/astats [id]", desc: "Lihat stats detail player (admin view)" },
-      { cmd: "/ainv [id]", desc: "Lihat inventory player" },
-      { cmd: "/asetitem [jml] [item]", desc: "Beri item ke diri sendiri (admin)" },
-      { cmd: "/setitem [id] [item] [jml]", desc: "Beri item inventory ke player" },
-      { cmd: "/clearitems [id]", desc: "Hapus semua item inventory player" },
-      { cmd: "/aremoveinv [id] [item]", desc: "Hapus item spesifik dari inventory" },
-      { cmd: "/checkucp [id]", desc: "Cek info UCP player" },
-      { cmd: "/checknetwork [id]", desc: "Cek kualitas koneksi player" },
-      { cmd: "/checkdiscorducp [id]", desc: "Verifikasi Discord player" },
-      { cmd: "/checkmask [id]", desc: "Cek apakah player pakai masker" },
+  {
+    key:"admin-tp", grid:"g-admin", icon:"📍", name:"Admin — Teleport", type:"admin",
+    cmds:[
+      {c:"/goto [id]",d:"Teleport ke posisi player"},
+      {c:"/gotols",d:"Teleport ke Los Santos"},
+      {c:"/gotosf",d:"Teleport ke San Fierro"},
+      {c:"/gotoco",d:"Teleport ke Countryside"},
+      {c:"/tpmap",d:"Teleport via klik di peta"},
+      {c:"/sendto [id] [x] [y] [z]",d:"Kirim player ke koordinat tertentu"},
+      {c:"/gethere [id]",d:"Teleport player ke posisimu"},
+      {c:"/p2p [id]",d:"Teleport dua player saling berdekatan"},
+      {c:"/spec [id]",d:"Spectate / intip player"},
+      {c:"/ufo",d:"Aktifkan mode terbang UFO"},
+      {c:"/unufo",d:"Matikan mode UFO"},
     ]
   },
-
-  /* ─── ADMIN: TELEPORT ─── */
-  "admin-tp": {
-    label: "📍 Admin — Teleport & Lokasi",
-    grid: "admin-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/goto [id]", desc: "Teleport ke player" },
-      { cmd: "/gotols", desc: "Teleport ke Los Santos" },
-      { cmd: "/gotosf", desc: "Teleport ke San Fierro" },
-      { cmd: "/gotoco", desc: "Teleport ke Countryside" },
-      { cmd: "/tpmap", desc: "Teleport via klik di peta" },
-      { cmd: "/sendto [id] [x] [y] [z]", desc: "Kirim player ke koordinat" },
-      { cmd: "/gethere [id]", desc: "Teleport player ke posisimu" },
-      { cmd: "/p2p [id]", desc: "Teleport dua player saling berdekatan" },
-      { cmd: "/spec [id]", desc: "Spectate / intip player" },
-      { cmd: "/camerapos", desc: "Cek posisi kamera saat ini" },
-      { cmd: "/ufo", desc: "Aktifkan mode terbang UFO" },
-      { cmd: "/unufo", desc: "Matikan mode UFO" },
+  {
+    key:"admin-veh", grid:"g-admin", icon:"🚗", name:"Admin — Kendaraan & Senjata", type:"admin",
+    cmds:[
+      {c:"/veh [model]",d:"Spawn kendaraan berdasarkan model ID"},
+      {c:"/dveh",d:"Hapus kendaraan yang ditumpangi"},
+      {c:"/delvehall",d:"Hapus semua kendaraan di server"},
+      {c:"/respawnallveh",d:"Respawn semua kendaraan"},
+      {c:"/respawnrad [radius]",d:"Respawn kendaraan dalam radius"},
+      {c:"/aveh [id] [model]",d:"Ganti model kendaraan player"},
+      {c:"/customplate [id] [plat]",d:"Custom plat nomor kendaraan"},
+      {c:"/vsethealth [id] [hp]",d:"Set kondisi / HP kendaraan"},
+      {c:"/entercar [id]",d:"Masuk ke kendaraan player"},
+      {c:"/giveweap [id] [senjata] [ammo]",d:"Beri senjata ke player"},
+      {c:"/giveweapall [senjata] [ammo]",d:"Beri senjata ke semua player"},
+      {c:"/resetweap [id]",d:"Hapus semua senjata player"},
     ]
   },
-
-  /* ─── ADMIN: WEAPON & VEHICLE ─── */
-  "admin-veh": {
-    label: "🚗 Admin — Kendaraan & Senjata",
-    grid: "admin-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/veh [model]", desc: "Spawn kendaraan berdasarkan model ID" },
-      { cmd: "/dveh", desc: "Hapus kendaraan yang ditumpangi" },
-      { cmd: "/adveh [id]", desc: "Hapus kendaraan player tertentu" },
-      { cmd: "/delvehall", desc: "Hapus semua kendaraan di server" },
-      { cmd: "/respawnallveh", desc: "Respawn semua kendaraan" },
-      { cmd: "/respawnrad [radius]", desc: "Respawn kendaraan dalam radius" },
-      { cmd: "/respawnjobvehicle", desc: "Respawn kendaraan job" },
-      { cmd: "/respawnsidejob", desc: "Respawn kendaraan side job" },
-      { cmd: "/aveh [id] [model]", desc: "Ganti model kendaraan player" },
-      { cmd: "/avehlist [id]", desc: "Lihat daftar kendaraan player" },
-      { cmd: "/vehname [id]", desc: "Lihat nama kendaraan by ID" },
-      { cmd: "/vmodels", desc: "Lihat daftar model kendaraan tersedia" },
-      { cmd: "/customplate [id] [plat]", desc: "Custom plat nomor kendaraan" },
-      { cmd: "/custombagasi [id] [cap]", desc: "Custom kapasitas bagasi" },
-      { cmd: "/vsethealth [id] [hp]", desc: "Set HP/kondisi kendaraan" },
-      { cmd: "/aseat [id]", desc: "Dudukkan player di kendaraan admin" },
-      { cmd: "/entercar [id]", desc: "Masuk ke kendaraan player" },
-      { cmd: "/agiveplate [id]", desc: "Beri plat nomor ke player" },
-      { cmd: "/avcolor [id] [c1] [c2]", desc: "Ganti warna kendaraan" },
-      { cmd: "/aimportveh [id]", desc: "Import kendaraan dari DB" },
-      { cmd: "/amakepv [id] [model]", desc: "Buat kendaraan pribadi untuk player" },
-      { cmd: "/giveweap [id] [senjata] [ammo]", desc: "Beri senjata ke player" },
-      { cmd: "/giveweapall [senjata] [ammo]", desc: "Beri senjata ke semua" },
-      { cmd: "/aweap [id] [senjata] [ammo]", desc: "Set senjata player" },
-      { cmd: "/reloadweap [id]", desc: "Reload senjata player" },
-      { cmd: "/resetweap [id]", desc: "Hapus semua senjata player" },
+  {
+    key:"admin-server", grid:"g-admin", icon:"⚙️", name:"Admin — Server & Pengumuman", type:"admin",
+    cmds:[
+      {c:"/ann [pesan]",d:"Kirim announcement ke semua player"},
+      {c:"/annp [pesan]",d:"Announcement premium (highlight orange)"},
+      {c:"/settime [jam]",d:"Set waktu di server (0–23)"},
+      {c:"/setweather [id]",d:"Set cuaca server (0–45)"},
+      {c:"/playsong [url]",d:"Putar lagu ke semua player di server"},
+      {c:"/stopsong",d:"Hentikan lagu server"},
+      {c:"/sound [id]",d:"Putar sound effect ke semua"},
+      {c:"/restart",d:"Restart gamemode server"},
+      {c:"/clearallchat",d:"Bersihkan chat semua player"},
+      {c:"/admins",d:"Lihat daftar admin yang online"},
+      {c:"/stafflist",d:"Daftar staff / admin server lengkap"},
+      {c:"/aduty",d:"Toggle on / off duty admin"},
+      {c:"/togspy [id]",d:"Spy / pantau chat player"},
+      {c:"/earthquake",d:"Trigger efek gempa di seluruh server"},
+      {c:"/arevive [id]",d:"Revive player yang mati"},
+      {c:"/areviveall",d:"Revive semua player di server"},
+      {c:"/afix [id]",d:"Fix HP dan kendaraan player"},
+      {c:"/fixes",d:"Lihat daftar fix request dari player"},
+      {c:"/onlinelist",d:"Lihat semua player online beserta info"},
+      {c:"/listafk",d:"Lihat semua player yang sedang AFK"},
+      {c:"/playtimelist",d:"Ranking playtime server"},
     ]
   },
-
-  /* ─── ADMIN: SERVER ─── */
-  "admin-server": {
-    label: "⚙️ Admin — Server & Pengumuman",
-    grid: "admin-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/ann [pesan]", desc: "Kirim announcement ke semua player" },
-      { cmd: "/annp [pesan]", desc: "Announcement premium (highlight)" },
-      { cmd: "/settime [jam]", desc: "Set waktu di server (0–23)" },
-      { cmd: "/setweather [id]", desc: "Set cuaca server (0–45)" },
-      { cmd: "/playsong [url]", desc: "Putar lagu ke semua player" },
-      { cmd: "/stopsong", desc: "Hentikan lagu server" },
-      { cmd: "/sound [id]", desc: "Putar sound effect ke semua" },
-      { cmd: "/restart", desc: "Restart gamemode server" },
-      { cmd: "/servertick", desc: "Cek server tick rate" },
-      { cmd: "/clearallchat", desc: "Bersihkan chat semua player" },
-      { cmd: "/togooc", desc: "Toggle mode OOC global" },
-      { cmd: "/admins", desc: "Lihat daftar admin online" },
-      { cmd: "/stafflist", desc: "Daftar staff/admin server" },
-      { cmd: "/aduty", desc: "Toggle on/off duty admin" },
-      { cmd: "/ahelp", desc: "Lihat daftar command admin" },
-      { cmd: "/togspy [id]", desc: "Spy/pantau chat player" },
-      { cmd: "/earthquake", desc: "Trigger efek gempa di server" },
-      { cmd: "/goodmood", desc: "Toggle good mood server (efek positif)" },
-      { cmd: "/arevive [id]", desc: "Revive player yang mati" },
-      { cmd: "/areviveall", desc: "Revive semua player" },
-      { cmd: "/afix [id]", desc: "Fix HP + kendaraan player" },
-      { cmd: "/fixes", desc: "Lihat daftar fix request dari player" },
-      { cmd: "/makequiz [pertanyaan]", desc: "Buat quiz untuk player" },
-      { cmd: "/qa [jawaban]", desc: "Jawab quiz aktif" },
-      { cmd: "/getobj", desc: "Dapatkan info object yang dilihat" },
-      { cmd: "/addnewbie [id]", desc: "Tandai player sebagai newbie" },
-      { cmd: "/removenewbie [id]", desc: "Hapus status newbie" },
-      { cmd: "/onlinelist", desc: "Lihat semua player online + info" },
-      { cmd: "/listafk", desc: "Lihat semua player yang AFK" },
-      { cmd: "/playtimelist", desc: "Lihat ranking playtime server" },
-      { cmd: "/adlog [id]", desc: "Lihat damage log player" },
-      { cmd: "/dlog [id]", desc: "Damage log detail" },
-      { cmd: "/dlogoff", desc: "Matikan damage log" },
-      { cmd: "/setwb [id] [val]", desc: "Set wanted bintang player" },
-      { cmd: "/id [id]", desc: "Info detail player by ID (admin)" },
-      { cmd: "/getip [id]", desc: "Lihat IP player" },
-      { cmd: "/aka [id]", desc: "Lihat alias/nama lain player" },
-      { cmd: "/akaip [id]", desc: "Lihat alias berdasarkan IP" },
-      { cmd: "/togspy [id]", desc: "Monitor chat player" },
-      { cmd: "/abstatus", desc: "Status anti-cheat sistem" },
-      { cmd: "/setrender [jarak]", desc: "Set jarak render streamer" },
-      { cmd: "/afactduty [id] [fac]", desc: "Set duty faction untuk player" },
-      { cmd: "/jetpack [id]", desc: "Beri jetpack ke player" },
-      { cmd: "/ahide", desc: "Sembunyikan nama admin di list" },
-      { cmd: "/makewarga [id]", desc: "Set player menjadi warga" },
-      { cmd: "/makewargaoff [id]", desc: "Cabut status warga" },
-      { cmd: "/checkmypoint", desc: "Cek poin admin kamu" },
+  {
+    key:"mgmt", grid:"g-mgmt", icon:"👑", name:"Pengurus & Management", type:"mgmt",
+    cmds:[
+      {c:"/setfaction [id] [fac] [rank]",d:"Set faction dan rank player"},
+      {c:"/achangename [id] [nama]",d:"Ganti nama karakter player"},
+      {c:"/changegender [id] [gender]",d:"Ganti jenis kelamin karakter"},
+      {c:"/deletechar [id]",d:"Hapus karakter player secara permanen"},
+      {c:"/aresign [id]",d:"Resign paksa player dari faction"},
+      {c:"/clearwarn [id]",d:"Hapus semua warn player"},
+      {c:"/resetplaytime [id]",d:"Reset playtime karakter"},
+      {c:"/resetharta [id]",d:"Reset semua harta player"},
+      {c:"/vote [pertanyaan]",d:"Buat polling / vote untuk server"},
+      {c:"/updatedb",d:"Force update database server"},
+      {c:"/addapoint [id] [jml]",d:"Tambah poin admin ke player"},
+      {c:"/rall [pesan]",d:"Broadcast announcement management"},
+      {c:"/schedulemt [waktu]",d:"Jadwalkan maintenance server"},
+      {c:"/setthestars [id] [level]",d:"Set level 'The Stars' player"},
+      {c:"/giveredmoney [id] [jml]",d:"Beri uang premium (red) ke player"},
+      {c:"/setredmoney [id] [jml]",d:"Set jumlah uang premium player"},
+      {c:"/customnumber [id] [nomor]",d:"Custom nomor HP player"},
+      {c:"/customrek [id] [nomor]",d:"Custom nomor rekening player"},
+      {c:"/panel",d:"Buka panel management server"},
+      {c:"/addkompensasi [id] [jml]",d:"Beri kompensasi ke player"},
     ]
   },
+];
 
-  /* ─── MANAGEMENT ─── */
-  "management": {
-    label: "👑 Pengurus & Management",
-    grid: "mgmt-grid",
-    admin: true,
-    cmds: [
-      { cmd: "/setfaction [id] [fac] [rank]", desc: "Set faction & rank player" },
-      { cmd: "/achangename [id] [nama]", desc: "Ganti nama karakter player" },
-      { cmd: "/changegender [id] [gender]", desc: "Ganti jenis kelamin karakter" },
-      { cmd: "/deletechar [id]", desc: "Hapus karakter player secara permanen" },
-      { cmd: "/aresign [id]", desc: "Resign paksa player dari faction" },
-      { cmd: "/clearwarn [id]", desc: "Hapus semua warn player" },
-      { cmd: "/resetplaytime [id]", desc: "Reset playtime karakter" },
-      { cmd: "/resetpt [id]", desc: "Reset poin playtime" },
-      { cmd: "/resetweapoff [id]", desc: "Reset senjata off-duty" },
-      { cmd: "/resetharta [id]", desc: "Reset semua harta player" },
-      { cmd: "/vote [pertanyaan]", desc: "Buat polling/vote untuk server" },
-      { cmd: "/updatedb", desc: "Force update database server" },
-      { cmd: "/addapoint [id] [jml]", desc: "Tambah poin admin ke player" },
-      { cmd: "/aresetpoint [id]", desc: "Reset poin admin player" },
-      { cmd: "/addhslot [id]", desc: "Tambah slot rumah player" },
-      { cmd: "/addvehslot [id]", desc: "Tambah slot kendaraan player" },
-      { cmd: "/rall [pesan]", desc: "Broadcast announcement management" },
-      { cmd: "/schedulemt [waktu]", desc: "Jadwalkan maintenance" },
-      { cmd: "/setthestars [id] [level]", desc: "Set level 'The Stars' player" },
-      { cmd: "/giveredmoney [id] [jml]", desc: "Beri uang merah (Premium) ke player" },
-      { cmd: "/setredmoney [id] [jml]", desc: "Set jumlah uang premium player" },
-      { cmd: "/customnumber [id] [nomor]", desc: "Custom nomor HP player" },
-      { cmd: "/customrek [id] [nomor]", desc: "Custom nomor rekening player" },
-      { cmd: "/panel", desc: "Buka panel management server" },
-      { cmd: "/forceahide [id]", desc: "Paksa sembunyikan admin tertentu" },
-      { cmd: "/dynhelp", desc: "Bantuan command dynamic world" },
-      { cmd: "/addkompensasi [id] [jml]", desc: "Beri kompensasi ke player" },
-      { cmd: "/removekompensasi [id]", desc: "Hapus kompensasi player" },
-    ]
-  },
-};
+/* ════════════════════════════════════════
+   RENDER
+════════════════════════════════════════ */
+let total = 0;
 
-/* ═══════════════════════════════════════
-   RENDER ENGINE
-   ═══════════════════════════════════════ */
-let totalCmds = 0;
-
-function renderCategories() {
-  // Group by grid
-  Object.entries(CATEGORIES).forEach(([key, cat]) => {
-    if (cat.admin) return; // skip admin for now
+function render(){
+  CATS.forEach((cat,ci)=>{
     const grid = document.getElementById(cat.grid);
-    if (!grid) return;
-    grid.appendChild(buildCard(key, cat));
-    totalCmds += cat.cmds.length;
+    if(!grid) return;
+    total += cat.cmds.length;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.key = cat.key;
+    card.dataset.type = cat.type;
+
+    const badgeClass = {player:"player",faction:"faction",admin:"admin",mgmt:"mgmt"}[cat.type]||"player";
+    const badgeLabel = {player:"Player",faction:"Faction",admin:"Admin",mgmt:"Management"}[cat.type]||"Player";
+
+    card.innerHTML = `
+      <div class="ch" onclick="toggleCard(this)">
+        <div class="cico">${cat.icon}</div>
+        <div class="cname">${cat.name}</div>
+        <span class="ccnt">${cat.cmds.length}</span>
+        <span class="ctog">▾</span>
+      </div>
+      <div class="clist">
+        ${cat.cmds.map(cmd=>`
+          <div class="ci"
+            data-cmd="${cmd.c.toLowerCase()}"
+            data-cat="${cat.name}"
+            data-ico="${cat.icon}"
+            data-badge="${badgeClass}"
+            data-blbl="${badgeLabel}"
+            data-desc="${cmd.d}">
+            <span class="ctag">${cmd.c}</span>
+            <span class="cdesc">${cmd.d}</span>
+          </div>
+        `).join("")}
+      </div>`;
+    grid.appendChild(card);
   });
 
-  // Admin categories
-  Object.entries(CATEGORIES).forEach(([key, cat]) => {
-    if (!cat.admin) return;
-    const grid = document.getElementById(cat.grid);
-    if (!grid) return;
-    grid.appendChild(buildCard(key, cat));
-    totalCmds += cat.cmds.length;
-  });
+  animCounter(document.getElementById("stat-t"), total);
+  initScrollAnim();
+  initPreview();
+}
 
-  // Animate counter
-  animateCounter(document.getElementById("stat-total"), totalCmds);
+function toggleCard(header){
+  const card = header.parentElement;
+  card.classList.toggle("open");
+}
 
-  // Intersection observer for card animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, idx) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add("visible");
-          entry.target.style.animationDelay = "0ms";
-        }, idx * 60);
-        observer.unobserve(entry.target);
+/* ════════════════════════════════════════
+   SCROLL BIDIRECTIONAL ANIMATION
+════════════════════════════════════════ */
+let lastScrollY = window.scrollY;
+let ticking = false;
+
+function initScrollAnim(){
+  const cards = document.querySelectorAll(".card");
+  const seen = new Set();
+
+  const obs = new IntersectionObserver((entries)=>{
+    const goingDown = window.scrollY >= lastScrollY;
+
+    entries.forEach((entry,i)=>{
+      const el = entry.target;
+      const delay = (i % 4) * 70;
+
+      if(entry.isIntersecting){
+        // remove any out classes
+        el.classList.remove("out-up","out-down","in-down","in-up");
+        void el.offsetWidth; // reflow
+        el.style.animationDelay = delay+"ms";
+        el.classList.add(goingDown ? "in-down" : "in-up");
+        seen.add(el);
+      } else if(seen.has(el)){
+        // leaving viewport
+        el.classList.remove("in-down","in-up","out-up","out-down");
+        void el.offsetWidth;
+        el.style.animationDelay = "0ms";
+        if(entry.boundingClientRect.top < 0){
+          // scrolled past going down → out upward
+          el.classList.add("out-up");
+        } else {
+          // scrolled back up → out downward
+          el.classList.add("out-down");
+        }
       }
     });
-  }, { threshold: 0.05 });
+  },{threshold:0.1});
 
-  document.querySelectorAll(".cat-card").forEach(card => observer.observe(card));
-}
+  cards.forEach(c => obs.observe(c));
 
-function buildCard(key, cat) {
-  const card = document.createElement("div");
-  card.className = "cat-card";
-  card.dataset.category = key;
-
-  const count = cat.cmds.length;
-  card.innerHTML = `
-    <div class="cat-header" onclick="toggleCard(this)">
-      <div class="cat-icon">${cat.label.split(" ")[0]}</div>
-      <div class="cat-name">${cat.label.replace(/^[\S]+\s/, '')}</div>
-      <span class="cat-count">${count}</span>
-      <span class="cat-toggle">▾</span>
-    </div>
-    <div class="cmd-list">
-      ${cat.cmds.map(c => `
-        <div class="cmd-item" data-cmd="${c.cmd.toLowerCase()}">
-          <span class="cmd-name">${c.cmd}</span>
-          <span class="cmd-desc">${c.desc}</span>
-        </div>
-      `).join("")}
-    </div>
-  `;
-  return card;
-}
-
-function toggleCard(header) {
-  header.parentElement.classList.toggle("collapsed");
-}
-
-/* ═══════════════════════════════════════
-   SEARCH
-   ═══════════════════════════════════════ */
-document.getElementById("search").addEventListener("input", function() {
-  const q = this.value.toLowerCase().trim();
-  document.querySelectorAll(".cat-card").forEach(card => {
-    let anyVisible = false;
-    card.querySelectorAll(".cmd-item").forEach(item => {
-      const text = item.dataset.cmd + " " + item.querySelector(".cmd-desc").textContent.toLowerCase();
-      const match = !q || text.includes(q);
-      item.classList.toggle("no-match", !match);
-      if (match) anyVisible = true;
-    });
-    card.classList.toggle("all-hidden", !anyVisible);
-    if (q && anyVisible) card.classList.remove("collapsed");
-  });
-});
-
-/* ═══════════════════════════════════════
-   ADMIN GATE
-   ═══════════════════════════════════════ */
-function verifyAdmin() {
-  const input = document.getElementById("discord-id-input").value.trim();
-  const err = document.getElementById("gate-error");
-  if (ADMIN_IDS.includes(input)) {
-    document.getElementById("admin-gate").style.display = "none";
-    const content = document.getElementById("admin-content");
-    content.classList.add("unlocked");
-    // Animate in admin cards
-    setTimeout(() => {
-      document.querySelectorAll("#admin-grid .cat-card, #mgmt-grid .cat-card").forEach((card, i) => {
-        setTimeout(() => card.classList.add("visible"), i * 80);
+  window.addEventListener("scroll",()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        lastScrollY = window.scrollY;
+        ticking = false;
       });
-    }, 200);
-    // Save to session
-    sessionStorage.setItem("mp_admin_verified", input);
-  } else {
-    err.style.display = "block";
-    document.getElementById("discord-id-input").style.borderColor = "#ff4444";
-    setTimeout(() => {
-      err.style.display = "none";
-      document.getElementById("discord-id-input").style.borderColor = "";
-    }, 3000);
+      ticking = true;
+    }
+  },{passive:true});
+}
+
+/* ════════════════════════════════════════
+   FANCY PREVIEW TOOLTIP
+════════════════════════════════════════ */
+const pvEl   = document.getElementById("preview");
+const pvCmd  = document.getElementById("pv-cmd");
+const pvCat  = document.getElementById("pv-cat");
+const pvDesc = document.getElementById("pv-desc");
+const pvIco  = document.getElementById("pv-ico");
+const pvBadge= document.getElementById("pv-badge");
+
+let pvTimeout, pvVisible = false;
+
+function initPreview(){
+  document.addEventListener("mouseover", e=>{
+    const ci = e.target.closest(".ci");
+    if(!ci) return;
+    clearTimeout(pvTimeout);
+    showPreview(ci, e);
+  });
+
+  document.addEventListener("mousemove", e=>{
+    if(!pvVisible) return;
+    posPreview(e);
+  });
+
+  document.addEventListener("mouseout", e=>{
+    const ci = e.target.closest(".ci");
+    if(!ci) return;
+    const to = e.relatedTarget;
+    if(to && to.closest && to.closest(".ci") === ci) return;
+    pvTimeout = setTimeout(hidePreview, 120);
+  });
+
+  document.addEventListener("mouseover", e=>{
+    if(e.target === pvEl || pvEl.contains(e.target)){
+      clearTimeout(pvTimeout);
+    }
+  });
+}
+
+function showPreview(ci, e){
+  pvCmd.textContent  = ci.querySelector(".ctag").textContent;
+  pvCat.textContent  = ci.dataset.cat;
+  pvDesc.textContent = ci.dataset.desc;
+  pvIco.textContent  = ci.dataset.ico;
+  pvBadge.className  = "pv-badge "+ci.dataset.badge;
+  pvBadge.textContent= ci.dataset.blbl;
+
+  posPreview(e);
+  pvEl.classList.add("show");
+  pvVisible = true;
+  spawnSparks();
+}
+
+function hidePreview(){
+  pvEl.classList.remove("show");
+  pvVisible = false;
+}
+
+function posPreview(e){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const bx = pvEl.offsetWidth+24, by = pvEl.offsetHeight+24;
+  let x = e.clientX+18, y = e.clientY-pvEl.offsetHeight/2;
+  if(x+bx > vw) x = e.clientX-bx+6;
+  if(y < 10) y = 10;
+  if(y+by > vh) y = vh-by;
+  pvEl.style.left = x+"px";
+  pvEl.style.top  = y+"px";
+}
+
+function spawnSparks(){
+  const box = pvEl.querySelector(".pv-box");
+  const existing = box.querySelectorAll(".spark");
+  existing.forEach(s=>s.remove());
+
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      const s = document.createElement("div");
+      s.className = "spark";
+      const angle = Math.random()*360;
+      const dist  = 30+Math.random()*50;
+      const dx = Math.cos(angle*Math.PI/180)*dist+"px";
+      const dy = Math.sin(angle*Math.PI/180)*dist+"px";
+      s.style.cssText = `
+        left:${Math.random()*100}%;
+        top:${Math.random()*100}%;
+        --dx:${dx};--dy:${dy};
+        width:${2+Math.random()*3}px;
+        height:${2+Math.random()*3}px;
+        background:${Math.random()>.5?'#FF6B00':'#FFB347'};
+        animation-delay:${i*60}ms;
+        animation-duration:${800+Math.random()*400}ms;
+      `;
+      box.appendChild(s);
+      setTimeout(()=>s.remove(),1400);
+    },i*40);
   }
 }
 
-// Allow Enter key
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("discord-id-input").addEventListener("keydown", e => {
-    if (e.key === "Enter") verifyAdmin();
+/* ════════════════════════════════════════
+   SEARCH
+════════════════════════════════════════ */
+document.getElementById("srch").addEventListener("input",function(){
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll(".card").forEach(card=>{
+    let any=false;
+    card.querySelectorAll(".ci").forEach(ci=>{
+      const txt = ci.dataset.cmd+" "+ci.dataset.desc.toLowerCase();
+      const match = !q||txt.includes(q);
+      ci.classList.toggle("nm",!match);
+      if(match) any=true;
+    });
+    card.classList.toggle("all-hidden",!any);
+    if(q&&any&&!card.classList.contains("open")) card.classList.add("open");
+    if(!q) card.classList.remove("open");
   });
+});
 
-  // Auto-verify if remembered in session
-  const saved = sessionStorage.getItem("mp_admin_verified");
-  if (saved && ADMIN_IDS.includes(saved)) {
-    document.getElementById("discord-id-input").value = saved;
+/* ════════════════════════════════════════
+   ADMIN GATE
+════════════════════════════════════════ */
+function verifyAdmin(){
+  const v = document.getElementById("did").value.trim();
+  const err = document.getElementById("gerr");
+  if(ADMIN_IDS.includes(v)){
+    document.getElementById("agate").style.display="none";
+    const ac = document.getElementById("admin-content");
+    ac.classList.add("unlocked");
+    sessionStorage.setItem("mp_adm",v);
+    setTimeout(()=>{
+      document.querySelectorAll("#g-admin .card,#g-mgmt .card").forEach((c,i)=>{
+        setTimeout(()=>{
+          c.style.animationDelay="0ms";
+          c.classList.add("in-down");
+        },i*80);
+      });
+    },250);
+  } else {
+    err.style.display="block";
+    document.getElementById("did").style.borderColor="#ff4d4d";
+    err.style.animation="none";
+    void err.offsetWidth;
+    err.style.animation="shake .4s ease";
+    setTimeout(()=>{
+      err.style.display="none";
+      document.getElementById("did").style.borderColor="";
+    },2800);
+  }
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("did").addEventListener("keydown",e=>{
+    if(e.key==="Enter") verifyAdmin();
+  });
+  const saved = sessionStorage.getItem("mp_adm");
+  if(saved&&ADMIN_IDS.includes(saved)){
+    document.getElementById("did").value=saved;
     verifyAdmin();
   }
 });
 
-/* ═══════════════════════════════════════
-   COUNTER ANIMATION
-   ═══════════════════════════════════════ */
-function animateCounter(el, target) {
-  let current = 0;
-  const step = Math.ceil(target / 60);
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = current;
-    if (current >= target) clearInterval(timer);
-  }, 16);
+/* ════════════════════════════════════════
+   COUNTER ANIM
+════════════════════════════════════════ */
+function animCounter(el,target){
+  let cur=0;
+  const step=Math.ceil(target/50);
+  const t=setInterval(()=>{
+    cur=Math.min(cur+step,target);
+    el.textContent=cur;
+    if(cur>=target) clearInterval(t);
+  },18);
 }
 
-/* ═══════════════════════════════════════
+/* ════════════════════════════════════════
    PARTICLES
-   ═══════════════════════════════════════ */
-(function spawnParticles() {
-  const container = document.getElementById("particles");
-  for (let i = 0; i < 18; i++) {
-    const p = document.createElement("div");
-    p.className = "particle";
-    const size = Math.random() * 4 + 2;
-    p.style.cssText = `
-      width: ${size}px; height: ${size}px;
-      left: ${Math.random() * 100}%;
-      animation-duration: ${Math.random() * 20 + 15}s;
-      animation-delay: ${Math.random() * 20}s;
-      opacity: 0;
-    `;
-    container.appendChild(p);
+════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById("pts");
+  for(let i=0;i<16;i++){
+    const p=document.createElement("div");
+    p.className="pt";
+    const s=2+Math.random()*4;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${14+Math.random()*18}s;animation-delay:${Math.random()*18}s`;
+    c.appendChild(p);
   }
 })();
 
-/* ═══════════════════════════════════════
+/* ════════════════════════════════════════
    INIT
-   ═══════════════════════════════════════ */
-renderCategories();
+════════════════════════════════════════ */
+render();
 </script>
 </body>
 </html>
